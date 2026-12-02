@@ -1,0 +1,12 @@
+{
+  "first": "claimed",
+  "after_completion": [
+    "replay",
+    {
+      "receipt": 17
+    }
+  ],
+  "changed_body": "IdempotencyConflict",
+  "interrupted_writer_exit": 73,
+  "after_exit": "IdempotencyInProgress"
+}
