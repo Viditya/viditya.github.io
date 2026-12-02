@@ -583,3 +583,17 @@ textarea {
   font-size: .88rem;
   line-height: 1.6;
 }
+.project-inquiry {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.project-inquiry:hover {
+  text-decoration: underline;
+}

@@ -117,6 +117,24 @@ def verify_browser(browser, url):
     assert 'Nothing has been sent' in page.locator('#brief-status').inner_text()
     checks.append('invalid-input rejection; Unicode email encoding; prepared preview')
 
+    for project, focus in [
+        ('Project KALKI', 'Multi-agent architecture'),
+        ('MCP Chaos Sandbox', 'MCP reliability and testing'),
+        ('PragyanOS', 'Engineering collaboration'),
+        ('AetherSpatial', 'Embodied AI / robotics'),
+    ]:
+        page.locator(f'.project-inquiry[data-project="{project}"]').click()
+        assert page.locator('#name').input_value() == 'A & B — नमस्ते'
+        assert page.locator('#challenge').input_value() == 'RAG latency > 4s & high spend\nRetain context.'
+        assert page.locator('#project').input_value() == project
+        assert page.locator('#focus').input_value() == focus
+        assert not page.locator('#brief-preview').is_visible()
+        assert page.locator('#draft-link').get_attribute('href') is None
+        page.locator('#brief button[type=submit]').click()
+        assert project in page.locator('#prepared-brief').input_value()
+        assert project in parse_qs(urlparse(page.locator('#draft-link').get_attribute('href')).query)['body'][0]
+    checks.append('all four project CTAs preserve inquiry context and invalidate previous drafts')
+
     page.locator('#copy-brief').click()
     page.wait_for_function('document.querySelector("#brief-status").textContent.startsWith("Brief copied.")')
     copied = page.evaluate('navigator.clipboard.readText()').replace('\r\n', '\n')
