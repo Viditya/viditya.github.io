@@ -101,6 +101,12 @@ def verify_browser(browser, url):
     assert urlparse(page.url).fragment == 'projects'
     page.locator('.mobile-nav summary').click()
     checks.append('keyboard skip link and mobile navigation')
+    page.locator('a[href="kalki.html#shared-evidence"]').click()
+    assert urlparse(page.url).fragment == 'shared-evidence'
+    assert page.locator('#shared-evidence h2').inner_text() == 'Two interfaces, one evidence contract.'
+    checks.append('homepage links directly to the shared evidence decision')
+    page.goto(url)
+
 
     page.locator('#brief button[type=submit]').click()
     assert not page.locator('#brief-preview').is_visible()
