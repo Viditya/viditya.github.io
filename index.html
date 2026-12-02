@@ -1,218 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b110f">
+  <title>Viditya Tyagi — Principal AI Systems Architect &amp; Multi-Agent Engineer</title>
+  <meta name="description" content="Viditya Tyagi: 12+ years in Software Engineering &amp; Enterprise AI. Multi-agent orchestration, LLM FinOps, MCP sandboxes, Azure infrastructure and embodied AI.">
+  <link rel="canonical" href="https://viditya.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Viditya Tyagi — Principal AI Systems Architect">
+  <meta property="og:description" content="Production multi-agent systems. Token-to-Rupee FinOps. Deterministic verification. Explore the engineering builds.">
+  <meta property="og:url" content="https://viditya.github.io/">
+  <meta property="og:image" content="https://viditya.github.io/photo.jpg">
+  <meta property="og:image:alt" content="Viditya Tyagi">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="height:50px">
-        <a class="navbar-brand" href="#">Viditya Tyagi</a>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="#bio">Bio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#projects">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#skills">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact</a>
-                </li>
-            </ul>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">VT</span>Viditya Tyagi</a>
+      <div class="nav-links">
+        <a href="#projects">Engineering builds</a><a href="#skills">Expertise</a>
+        <a class="nav-cta" href="#contact">Discuss your architecture <span aria-hidden="true">↗︎</span></a>
+      </div>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-links"><a href="#projects">Engineering builds</a><a href="#skills">Expertise</a><a href="#contact">Discuss your architecture</a></div>
+      </details>
     </nav>
-
-
-    <div class="container">
-
-        <!-- Projects -->
-        <section id="bio" class="my-5">
-            <h1>Bio</h1>
-            <div class="row">
-                <div class="col-lg-5 mb-4">
-                    <div class="card">
-                        <img src="photo.jpg" alt="Viditya's Photo">
-                    </div>
-                </div>
-                <div class="col-lg-7 mb-4">
-                    <div class="card">
-                        <p>Viditya is an experienced business analyst proficient in leveraging the power of data science
-                            to drive marketing strategies. He has deep expertise in programming, building advanced
-                            machine learning models, and conducting strategic data analytics.
-                            <br>
-                            <br>
-                            As a self-taught data professional with comprehensive knowledge of machine learning and deep
-                            learning algorithms, Viditya is passionate about creating products based on applied Machine
-                            Learning and Deep Learning.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="my-5">
-            <h1>Projects</h1>
-            <div class="row">
-                <!-- Add as many projects as you like. Repeat this div -->
-                <div class="col-lg-3 mb-3">
-                    <div class="card">
-                        <!-- <img src="project3.jpg" class="card-img-top" alt="Project"> -->
-                        <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100"
-                            aria-valuemin="0" aria-valuemax="100">Project</div>
-                        <div class="card-body">
-                            <h5 class="card-title">Lens App(mimics google lens)</h5>
-                            <p class="card-text">Ever wondered how Google lens is able to label your image. This app
-                                mimics the Google lens feature. Try it on your browser or your phone and see the magic.
-                            </p>
-                            <a href="http://35.207.214.75/" target="_blank" class="btn btn-primary">View Project</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 mb-3">
-                    <div class="card">
-                        <!-- <img src="project4.jpg" class="card-img-top" alt="Project"> -->
-                        <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100"
-                            aria-valuemin="0" aria-valuemax="100">Project</div>
-                        <div class="card-body">
-                            <h5 class="card-title">T20 Score prediction</h5>
-                            <p class="card-text">This app predicts the score at the end of an innings based on current
-                                situation of the match. Try changing the input parameters and see the magic! Open for
-                                suggestions.</p>
-                            <a href="https://viditya-t20-score-prediction-score-predict-app-dmi7zk.streamlit.app/"
-                                target="_blank" class="btn btn-primary">View Project</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 mb-3">
-                    <div class="card">
-                        <!-- <img src="project5.jpg" class="card-img-top" alt="Project"> -->
-                        <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100"
-                            aria-valuemin="0" aria-valuemax="100">Project</div>
-                        <div class="card-body">
-                            <h5 class="card-title">Mission Antyodaya</h5>
-                            <p class="card-text">This dashboard empowers users to input parameters and gain valuable
-                                insights, visualizing the performance of panchayats and enabling easy comparison with
-                                the national average.</p>
-                            <a href="https://vtyagi.shinyapps.io/Project_ShinyApp/?_ga=2.246009420.996650497.1597139236-747928099.1597139236"
-                                target="_blank" class="btn btn-primary">View Project</a>
-                        </div>
-                    </div>
-                </div>
-                  <div class="col-lg-3 mb-3">
-                    <div class="card">
-                        <!-- <img src="project4.jpg" class="card-img-top" alt="Project"> -->
-                        <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100"
-                            aria-valuemin="0" aria-valuemax="100">Project</div>
-                        <div class="card-body">
-                            <h5 class="card-title">Cric- Knowledge(Chatbot for cricket)</h5>
-                            <p class="card-text">This is a chatbot created on top of Chatbase using the data from cricinfo. Try to interact with this chatbot with knowledge of cricket.
-                            </p>
-                            <a href="https://www.chatbase.co/chatbot-iframe/ASbJ11bzhd0L1L5afoPDW" target="_blank" class="btn btn-primary">View Project</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" class="my-5">
-            <h1>Skills</h1>
-            <!-- Adjust the width of the inner div to reflect skill level -->
-            <div class="mb-3">
-                <div class="skills-name">Python</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-                        aria-valuemax="100">80%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">Tensorflow</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0"
-                        aria-valuemax="100">70%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">PyTorch</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0"
-                        aria-valuemax="100">50%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">SQL</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0"
-                        aria-valuemax="100">70%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">Tableau</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-                        aria-valuemax="100">80%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">Docker</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0"
-                        aria-valuemax="100">60%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">AWS (Boto3)</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0"
-                        aria-valuemax="100">70%</div>
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <div class="skills-name">GCP</div>
-                <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0"
-                        aria-valuemax="100">50%</div>
-                </div>
-            </div>
-
-
-        </section>
-
-        <!-- Contact -->
-        <footer id="contact" class="my-5">
-            <h1>Contact Me</h1>
-            <form>
-                <div class="form-group">
-                    <label for="email"><a href="mailto:viditya.tyagi@gmail.com">viditya.tyagi@gmail.com</a></label>
-                </div>
-            </form>
-        </footer>
-
+  </header>
+  <main id="main">
+    <section id="bio" class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Enterprise AI / Multi-agent systems / Bengaluru</p>
+        <h1 id="hero-title">Viditya Tyagi<span class="accent" aria-hidden="true">.</span></h1>
+        <p class="role">Principal AI Systems Architect &amp; Multi-Agent Engineer</p>
+        <p class="hero-copy">I engineer production multi-agent systems with deterministic verification, durable memory and cost-aware model routing. From MCP sandboxes to embodied AI.</p>
+        <div class="actions"><a class="button" href="#contact">Discuss your AI architecture <span aria-hidden="true">↗︎</span></a><a class="button secondary" href="#projects">Explore the engineering</a></div>
+        <p class="hero-note">12+ years in Software Engineering &amp; Enterprise AI.<br>Currently Senior Software Engineer AI at M-Files.</p>
+      </div>
+      <figure>
+        <div class="portrait"><span class="initials" aria-hidden="true">VT</span><img id="profile-photo" src="photo.jpg" alt="Viditya Tyagi" width="480" height="600" fetchpriority="high" decoding="async"></div>
+        <figcaption class="portrait-caption"><span>Software meets physical intelligence.</span><span>Bengaluru, IN</span></figcaption>
+      </figure>
+    </section>
+    <div class="experience wrap" aria-label="Professional experience">
+      <p class="eyebrow">Enterprise experience</p><strong>M-Files <span class="muted">/ Current</span></strong><strong>McKinsey</strong><strong>TCS</strong><strong>Birlasoft</strong>
     </div>
-
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+    <section id="projects" class="section wrap" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Proof of work</p><h2 id="work-title">Inside the engineering.</h2></div><p>Four builds spanning agent orchestration, protocol testing, multimodal cognition and physical AI.</p></div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><p class="eyebrow">Agentic infrastructure</p><span class="number" aria-hidden="true">01</span></div>
+          <h3>Project KALKI</h3>
+          <p>An autonomous multi-model cognitive engine and agentic kernel harness with three-tier anti-forgetting memory, deterministic verification gates and FinOps model routing.</p>
+          <ul class="tags" aria-label="KALKI capabilities"><li>Multi-model orchestration</li><li>3-tier memory</li><li>Verification gates</li></ul>
+          <details><summary>Explore the architecture</summary><p>The engineering focus: maintain task state across context boundaries, validate execution through explicit gates and route model work with cost in view.</p></details>
+        </article>
+        <article class="card">
+          <div class="card-top"><p class="eyebrow">Reliability engineering</p><span class="number" aria-hidden="true">02</span></div>
+          <h3>MCP Chaos Sandbox</h3>
+          <p>A Docker-based deterministic agent testing and fault-injection environment for validating Model Context Protocol servers under production load.</p>
+          <ul class="tags" aria-label="MCP Sandbox technologies"><li>Docker</li><li>MCP</li><li>Fault injection</li></ul>
+          <a class="card-link" href="https://github.com/Viditya/mcp-chaos-sandbox">Inspect the GitHub repository <span aria-hidden="true">↗︎</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><p class="eyebrow">Multimodal cognition</p><span class="number" aria-hidden="true">03</span></div>
+          <h3>PragyanOS</h3>
+          <p>A modular Python/FastAPI and Qdrant multimodal cognitive engine for curiosity-driven interactive storytelling and adaptive learning.</p>
+          <ul class="tags" aria-label="PragyanOS technologies"><li>Python / FastAPI</li><li>Qdrant</li><li>Adaptive learning</li></ul>
+          <details><summary>Explore the architecture</summary><p>The engineering focus: connect multimodal interaction, retrieval and modular cognitive services for learning experiences that respond to curiosity.</p></details>
+        </article>
+        <article class="card">
+          <div class="card-top"><p class="eyebrow">Embodied intelligence</p><span class="number" aria-hidden="true">04</span></div>
+          <h3>AetherSpatial</h3>
+          <p>An embodied physical-AI robotics stack running ROS 2, OpenCV and two-axis pan-tilt vision on Raspberry Pi 5.</p>
+          <ul class="tags" aria-label="AetherSpatial technologies"><li>ROS 2</li><li>OpenCV</li><li>Raspberry Pi 5</li></ul>
+          <details><summary>Explore the architecture</summary><p>The engineering focus: integrate visual perception and two-axis camera motion in a physical robotics stack.</p></details>
+        </article>
+      </div>
+    </section>
+    <section id="skills" class="section wrap" aria-labelledby="expertise-title">
+      <div class="feature">
+        <div><p class="eyebrow">02 / Token-to-Rupee FinOps</p><p class="metric">70–85%</p><p class="metric-label">LLM / Azure cost reduction expertise</p></div>
+        <div><h2 id="expertise-title">Make the economics part of the architecture.</h2><p>Model routing, orchestration and infrastructure choices belong in the same conversation. My core expertise includes Token-to-Rupee FinOps arbitrage and production AI systems.</p>
+          <ul class="tags capabilities" aria-label="Core expertise"><li>Production multi-agent orchestration</li><li>MCP sandboxes</li><li>Azure AI Foundry / AKS</li><li>FinOps model routing</li><li>ROS 2 / Raspberry Pi 5</li></ul>
+          <div class="actions"><a class="button secondary" href="#contact">Discuss your cost constraints <span aria-hidden="true">↗︎</span></a></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section wrap" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div class="contact-copy"><p class="eyebrow">03 / Start with the constraint</p><h2 id="contact-title">What is holding your AI system back?</h2><p>Agent reliability, inference spend, MCP integration or Azure infrastructure? Share the current system, the bottleneck and the outcome you need.</p><a class="direct" href="mailto:viditya.tyagi@gmail.com">viditya.tyagi@gmail.com <span aria-hidden="true">↗︎</span></a><p>Prefer a direct introduction? Email works too. No account or booking service required.</p><noscript><p class="help">The brief helper requires JavaScript. <a href="mailto:viditya.tyagi@gmail.com">Email Viditya directly</a>.</p></noscript></div>
+        <form id="brief" aria-describedby="brief-help" hidden>
+          <div class="fields">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="email">Reply email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+          </div>
+          <div class="field"><label for="focus">Where do you need help?</label><select id="focus" name="focus" required><option value="">Select a focus</option><option>Multi-agent architecture</option><option>LLM / Azure cost optimization</option><option>MCP reliability and testing</option><option>Azure AI Foundry / AKS</option><option>Embodied AI / robotics</option><option>Engineering collaboration</option></select></div>
+          <div class="field"><label for="challenge">Current system and main constraint</label><textarea id="challenge" name="challenge" required maxlength="700" placeholder="Stack, workload and the bottleneck you are seeing."></textarea></div>
+          <div class="field"><label for="outcome">What outcome do you need?</label><input id="outcome" name="outcome" required maxlength="180" placeholder="A concrete target or decision you need to make."></div>
+          <button class="button" type="submit">Prepare my email brief <span aria-hidden="true">↗︎</span></button>
+          <p id="brief-help" class="help">This prepares a draft for your email app. Nothing is submitted or stored by this website. Review and send the email yourself. An email app is required.</p>
+          <p id="brief-status" class="status" role="status"></p><a id="draft-link" class="button secondary" hidden>Open email draft <span aria-hidden="true">↗︎</span></a>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap"><p>Viditya Tyagi · Software Engineering &amp; Enterprise AI · Bengaluru</p><div class="footer-links"><a href="https://github.com/Viditya">GitHub <span aria-hidden="true">↗︎</span></a><a href="mailto:viditya.tyagi@gmail.com">Email <span aria-hidden="true">↗︎</span></a><a href="#main">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+  <script>
+    const form = document.querySelector('#brief');
+    const draft = document.querySelector('#draft-link');
+    const status = document.querySelector('#brief-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const fields = new FormData(form);
+      const body = [
+        'Name: ' + fields.get('name'), 'Reply email: ' + fields.get('email'),
+        'Focus: ' + fields.get('focus'), '', 'Current system and constraint:',
+        fields.get('challenge'), '', 'Desired outcome:', fields.get('outcome')
+      ].join('\r\n');
+      draft.href = 'mailto:viditya.tyagi@gmail.com?subject=' +
+        encodeURIComponent('Architecture inquiry — ' + fields.get('focus')) +
+        '&body=' + encodeURIComponent(body);
+      draft.hidden = false;
+      status.textContent = 'Your draft is ready. Select Open email draft to review and send it in your email app. Nothing has been sent or saved by this website.';
+      draft.focus();
+    });
+    form.addEventListener('input', () => {
+      draft.hidden = true;
+      draft.removeAttribute('href');
+      status.textContent = '';
+    });
+    form.hidden = false;
+    const photo = document.querySelector('#profile-photo');
+    photo.addEventListener('error', () => { photo.hidden = true; });
+    if (photo.complete && photo.naturalWidth === 0) photo.hidden = true;
+  </script>
 </body>
-
 </html>
