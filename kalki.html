@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can an agent retry? | Viditya Tyagi · KALKI engineering notes</title>
+<meta name="description" content="A reproducible KALKI case study: durable reservations, conflicting retries, and the cost of refusing to guess after a worker stops.">
+<link rel="canonical" href="https://viditya.github.io/kalki.html"><link rel="stylesheet" href="style.css">
+</head>
+<body><a class="skip" href="#main">Skip to case study</a>
+<header class="case-nav"><a href="./">← Viditya Tyagi</a><span>Engineering notes / 01</span></header>
+<main class="case" id="main">
+<p class="eyebrow">Project KALKI / MCP Chaos Sandbox</p>
+<h1>When can an agent retry?</h1>
+<p class="lede">A worker reserves a tool call, then disappears. The caller wants to try again. The database knows the call started; it cannot tell whether the tool finished.</p>
+<p>The sandbox keeps the reservation and refuses another execution under the same key. That buys safety at a price: a call that never reached the tool can stay blocked too.</p>
+<section><p class="eyebrow">01 / Execution boundary</p><h2>Decide before dispatch.</h2>
+<figure class="ledger"><figcaption>Caller submits a key and request → SQLite checks the ledger</figcaption>
+<dl><dt>New key</dt><dd>Commit a reservation → evaluate the request → store the result.</dd>
+<dt>Same body, completed</dt><dd>Return stored telemetry. Skip execution.</dd>
+<dt>Same body, pending</dt><dd>Return HTTP 409. A running worker and an interrupted one look alike.</dd>
+<dt>Different body, same key</dt><dd>Return HTTP 409. The old result belongs to a different request.</dd></dl></figure>
+<p><a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/main.py#L205-L221">Follow the handler</a> · <a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/memory_os.py#L272-L306">Inspect the transaction</a></p>
+<h3>Three decisions behind the boundary</h3>
+<ol><li><strong>Reserve before doing work.</strong> A cache written only after success leaves two concurrent callers free to start. Here, SQLite’s immediate write transaction serializes the check and insert. The transaction ends before tool execution, so a slow call does not hold that write lock.</li>
+<li><strong>Bind the key to the payload.</strong> The handler hashes a canonical serialization of the validated request. Reusing the key after changing the request is a conflict, even when an earlier result is available.</li>
+<li><strong>Leave uncertain work pending.</strong> Expiring the key after a timeout would improve availability but could repeat an external effect. An operator would need independent evidence from the downstream system before clearing or retrying it. The ledger alone cannot promise exactly-once delivery.</li></ol>
+</section>
+<section><p class="eyebrow">02 / Recorded failure replay</p><h2>Stop the writer between commits.</h2>
+<p>This local probe uses the real SQLite ledger and a stand-in receipt. It opens a second process, commits a new reservation, then exits that process before it can save a response. No HTTP server, model or external tool participates.</p>
+<dl class="observations"><dt>Completed retry → expect replay</dt><dd>Observed <code>replay</code> and the original receipt, <code>17</code>, on a fresh connection.</dd>
+<dt>Changed body → expect rejection</dt><dd>Observed <code>IdempotencyConflict</code> for the completed key.</dd>
+<dt>Writer exits → expect no second claim</dt><dd>Observed child exit code <code>73</code>, followed by <code>IdempotencyInProgress</code> on reopening the database.</dd></dl>
+<p><a href="evidence/replay.py">Inspect the probe</a> · <a href="evidence/retry-run.json">Recorded output (JSON)</a></p>
+</section>
+<section><p class="eyebrow">03 / A separate measurement: memory retrieval</p><h2>Ten documents don’t justify an index on speed alone.</h2>
+<p>The sandbox ships a fixed lexical retrieval fixture. Both methods put a relevant document first for every query. On this run, the simpler scan was faster.</p>
+<table><caption>10 synthetic documents · 10 queries · one local run</caption><thead><tr><th scope="col">Method</th><th scope="col">Rank 1 hits</th><th scope="col">Median*</th></tr></thead><tbody><tr><th scope="row">In-memory scan</th><td>10 / 10</td><td>0.020 ms</td></tr><tr><th scope="row">SQLite FTS5</th><td>10 / 10</td><td>1.096 ms</td></tr></tbody></table>
+<p>*The benchmark reports the lower middle observation as p50. It times a scan over resident Python objects versus a database search. Index construction is excluded. This comparison cannot establish a crossover size, production latency, semantic quality or model cost savings.</p>
+<p><a href="evidence/retrieval-run.json">Raw benchmark output</a> · <a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/benchmark_memory_os.py">Timing method</a> · <a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/fixtures/memory_benchmark.json">Corpus and relevance labels</a></p>
+</section>
+<section><p class="eyebrow">04 / Reproduction</p><h2>Run it against the same revision.</h2>
+<p>Recorded on Linux x86_64, Python 3.12.16, SQLite 3.53.1. Use Python with SQLite FTS5. Outcomes should match; elapsed times depend on your machine.</p>
+<pre aria-label="Reproduction commands" tabindex="0"><code>git clone https://github.com/Viditya/mcp-chaos-sandbox.git
+cd mcp-chaos-sandbox
+git checkout e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf
+curl -fsSLO https://viditya.github.io/evidence/replay.py
+PYTHONPATH=. python3 replay.py
+python3 -m backend.benchmark_memory_os</code></pre>
+<p><strong>Next test:</strong> interrupt a worker after a test downstream service records an effect but before the ledger records completion. Recover using the service’s receipt, then count effects across concurrent retries. The current probe stops one step earlier.</p>
+</section></main><footer class="case-nav"><a href="./#projects">← Engineering builds</a><a href="./#contact">Discuss the design →</a></footer></body></html>

@@ -58,7 +58,7 @@ def verify_source():
     assert metadata['mainEntity']['sameAs'] == ['https://github.com/Viditya']
     sitemap = ET.fromstring((ROOT / 'sitemap.xml').read_text())
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-    assert [n.text for n in sitemap.findall('s:url/s:loc', ns)] == ['https://viditya.github.io/']
+    assert [n.text for n in sitemap.findall('s:url/s:loc', ns)] == ['https://viditya.github.io/', 'https://viditya.github.io/kalki.html']
     assert 'Sitemap: https://viditya.github.io/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 
 
@@ -83,6 +83,14 @@ def verify_browser(browser, url):
 
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto(url)
+    page.locator('.hero a[href="kalki.html"]').click()
+    assert page.get_by_role('heading', level=1).inner_text() == 'When can an agent retry?'
+    page.set_viewport_size({'width': 320, 'height': 800})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Case study overflow'
+    for path in ('evidence/replay.py', 'evidence/retry-run.json', 'evidence/retrieval-run.json'):
+        assert page.request.get(page.locator(f'a[href="{path}"]').evaluate('(a) => a.href')).ok
+    page.goto(url)
+    page.set_viewport_size({'width': 390, 'height': 844})
     page.keyboard.press('Tab')
     assert page.locator('.skip').evaluate('(el) => el === document.activeElement')
     page.keyboard.press('Enter')

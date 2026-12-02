@@ -597,3 +597,27 @@ textarea {
 .project-inquiry:hover {
   text-decoration: underline;
 }
+
+/* Engineering notes */
+.case,.case-nav {width:min(760px,calc(100% - 36px));margin-inline:auto}
+.case-nav {display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.3rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.case-nav span {color:var(--muted)}
+.case {padding:clamp(3rem,8vw,6rem) 0 1rem}
+.case h1 {font-size:clamp(2.8rem,7vw,5.2rem);max-width:15ch;margin:.5rem 0 1.4rem}
+.case h2 {font-size:clamp(1.9rem,4vw,2.8rem);margin:.55rem 0 1rem}
+.case h3 {margin:2rem 0 1rem}
+.case section {margin:3rem 0;padding-top:2rem;border-top:1px solid var(--line)}
+.case p:not(.eyebrow),.case li,.case dd {color:var(--muted);margin-bottom:1rem}
+.case .lede {font-size:1.35rem;color:var(--ink)}
+.case a,.case-nav a {color:var(--accent)}
+.ledger,.case pre,.case table {background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ledger,.case pre {padding:1rem;margin:1rem 0}
+.case dt,.case strong,.case th {color:var(--ink);font-weight:650}
+.case dd {margin-left:0}
+.case dl {margin-bottom:0}
+.ledger figcaption {color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.8rem}
+.case table {width:100%;text-align:left;margin:1rem 0;border-spacing:0}
+.case caption {color:var(--muted);text-align:left;margin-bottom:.4rem}
+.case td,.case th {padding:.55rem;border-bottom:1px solid var(--line)}
+.case pre {overflow:auto;color:var(--accent)}
+.case ol {padding-left:1.35rem}
