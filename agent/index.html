@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask about Viditya’s engineering</title>
+<style>
+:root{color-scheme:dark;font:17px/1.6 system-ui;background:#0b110f;color:#f2f5ef}*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px}a{color:#ccf788}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15}p{color:#b2bfb5}button,textarea{font:inherit;border:1px solid #53674c;border-radius:10px;padding:12px}textarea{display:block;width:100%;background:#17221c;color:inherit;resize:vertical}button{background:#ccf788;color:#0b110f;cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.message{padding:18px;border:1px solid #34443a;border-radius:12px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}.message h2{font-size:1rem;margin:0 0 8px}.message p{margin:0}li{margin-top:8px}#status{min-height:1.6em}label{font-weight:600}small{color:#b2bfb5}#brief{margin-top:20px}summary{cursor:pointer}
+</style><script src="client.js" defer></script></head><body>
+<a href="https://viditya.github.io/">Viditya Tyagi</a>
+<h1>Explore the engineering. Ask a real question.</h1>
+<p>Ask about KALKI, challenge a design decision, or describe the system you want to build. The assistant uses Viditya’s published evidence and can help prepare a project brief.</p>
+<p id="status" role="status">Checking assistant availability…</p>
+<div id="conversation" role="log" aria-label="Conversation" aria-live="polite"></div>
+<form id="chat"><label for="question">Your question</label><textarea id="question" rows="4" maxlength="2000" required placeholder="What happens if a tool finishes but the worker crashes before saving its result?"></textarea><div class="controls"><button id="send" disabled>Ask the assistant</button><button id="reset" type="button">Clear conversation</button></div></form>
+<small>Messages are sent to the model provider when you submit. Keep confidential details out. This page keeps conversation history in memory until you clear it or leave.</small>
+<details id="brief"><summary>Take this conversation with you</summary><p>Download the conversation for your own records, or use it to prepare an introduction. Sending an email requires your review.</p><button id="download" type="button">Download conversation</button> <a href="https://viditya.github.io/#contact">Prepare a project brief</a></details>
+<noscript><p>JavaScript is needed to use the assistant. <a href="https://viditya.github.io/#contact">Contact Viditya</a>.</p></noscript>
+</body></html>

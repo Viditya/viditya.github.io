@@ -29,10 +29,16 @@ jobs:
           cache: pip
           cache-dependency-path: tests/requirements.txt
       - name: Install verification dependencies
-        run: python -m pip install -r tests/requirements.txt
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m pip install -r agent/requirements.txt
       - name: Install headless Chromium and system dependencies
         run: python -m playwright install --with-deps --only-shell chromium
-      - name: Verify JavaScript syntax
-        run: node --check script.js
+      - name: Verify JavaScript syntax and agent contract
+        run: |
+          node --check script.js
+          node agent/test_worker.mjs
+      - name: Verify agent API boundaries
+        run: python -m pytest -q agent/test_server.py
       - name: Verify responsive layout and inquiry behavior
         run: python tests/verify_site.py

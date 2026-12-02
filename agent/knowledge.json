@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "id": "profile",
+      "title": "Viditya\u2019s public profile",
+      "url": "https://viditya.github.io/",
+      "content": "Viditya Tyagi has 12+ years in Software Engineering and Enterprise AI. Current role Senior Software Engineer AI at M-Files, Bengaluru. Previous employers McKinsey, TCS, Birlasoft. Portfolio positioning Principal AI Systems Architect and Multi-Agent Engineer. Interests multi-agent orchestration, MCP, Azure AI Foundry/AKS, FinOps and embodied AI. Availability, fees, client engagements and hiring commitments require confirmation. No verified public client savings or adoption metrics are provided."
+    },
+    {
+      "id": "retry",
+      "title": "KALKI retry evidence",
+      "url": "https://viditya.github.io/kalki.html",
+      "content": "At sandbox revision e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf SQLite BEGIN IMMEDIATE reserves an idempotency key with request fingerprint. Completed requests replay saved telemetry. Changed payload conflicts. Interrupted reservations remain pending and reject retries. Probe exits a subprocess after reservation and verifies IdempotencyInProgress from a fresh connection. Probe does not execute an external side effect. Operator reconciliation needs independent downstream evidence. Exactly-once external delivery is unproven."
+    },
+    {
+      "id": "contracts",
+      "title": "Shared evidence contract",
+      "url": "https://viditya.github.io/kalki.html#shared-evidence",
+      "content": "FastAPI and MCP use the same LocalKnowledgeIndex implementation. TestClient writes over HTTP and directly invokes MCP functions to check document hashes, metadata, namespaces and deletion. All 13 Memory OS tests passed locally at e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf. This test does not cover separate host deployment, MCP transport, independent team adoption or production load."
+    },
+    {
+      "id": "benchmark",
+      "title": "Recorded lexical benchmark",
+      "url": "https://viditya.github.io/evidence/retrieval-run.json",
+      "content": "10 synthetic documents and 10 queries. Both resident lexical scan and SQLite FTS5 retrieve a relevant document at rank1 for all queries. Single run p50 scan 0.019667 ms, FTS5 1.095748 ms. Index construction excluded. Tiny synthetic corpus cannot establish production performance, semantic quality, cost savings or index crossover size."
+    },
+    {
+      "id": "sandbox",
+      "title": "MCP Chaos Sandbox source",
+      "url": "https://github.com/Viditya/mcp-chaos-sandbox/tree/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf",
+      "content": "Public KALKI implementation includes FastAPI, MCP functions, SQLite pinned and rolling memory, Qdrant graph/vector memory and deterministic fault injection. Published source is pinned to this revision. Current public case study verifies selected local behavior. Distributed recovery and production-scale measurements remain to be demonstrated."
+    },
+    {
+      "id": "builds",
+      "title": "Engineering builds",
+      "url": "https://viditya.github.io/#projects",
+      "content": "PragyanOS is described by Viditya as a modular Python/FastAPI plus Qdrant multimodal engine for curiosity-driven storytelling and adaptive learning. AetherSpatial is described as ROS2, OpenCV and two-axis pan-tilt vision on Raspberry Pi5. These descriptions are owner-provided. No public production metrics or deployment evidence is supplied for these builds."
+    }
+  ]
+}
