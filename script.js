@@ -15,6 +15,7 @@
       'Name: ' + fields.get('name'),
       'Reply email: ' + fields.get('email'),
       'Focus: ' + fields.get('focus'),
+      'Project reference: ' + (fields.get('project').trim() || 'General inquiry'),
       '',
       'Current system and constraint:',
       fields.get('challenge'),
@@ -31,13 +32,24 @@
     text.focus();
   });
 
-  form.addEventListener('input', (event) => {
-    if (event.target === text) return;
+  const clearPrepared = () => {
     prepared = null;
     preview.hidden = true;
     text.value = '';
     draft.removeAttribute('href');
     status.textContent = '';
+  };
+
+  form.addEventListener('input', (event) => {
+    if (event.target !== text) clearPrepared();
+  });
+
+  document.querySelectorAll('.project-inquiry').forEach((link) => {
+    link.addEventListener('click', () => {
+      document.querySelector('#project').value = link.dataset.project;
+      document.querySelector('#focus').value = link.dataset.focus;
+      clearPrepared();
+    });
   });
 
   document.querySelector('#copy-brief').addEventListener('click', async () => {
