@@ -572,3 +572,14 @@ textarea {
   }
 
 }
+.brief-preview {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.brief-preview textarea {
+  margin-top: 8px;
+  min-height: 220px;
+  font-size: .88rem;
+  line-height: 1.6;
+}

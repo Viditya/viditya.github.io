@@ -1,0 +1,2 @@
+# Development-only verification; no dependencies are deployed with the site.
+playwright==1.62.0
