@@ -47,4 +47,18 @@ curl -fsSLO https://viditya.github.io/evidence/replay.py
 PYTHONPATH=. python3 replay.py
 python3 -m backend.benchmark_memory_os</code></pre>
 <p><strong>Next test:</strong> interrupt a worker after a test downstream service records an effect but before the ledger records completion. Recover using the service’s receipt, then count effects across concurrent retries. The current probe stops one step earlier.</p>
-</section></main><footer class="case-nav"><a href="./#projects">← Engineering builds</a><a href="./#contact">Discuss the design →</a></footer></body></html>
+</section><section id="shared-evidence"><p class="eyebrow">05 / Decision record · FastAPI and MCP</p><h2>Two interfaces, one evidence contract.</h2>
+<p><strong>Problem:</strong> An application can ingest a document over HTTP while an agent reads it through MCP. If the adapters keep separate indexes or apply different search rules, the agent can miss the document or give a different account of where it came from.</p>
+<p><strong>Decision:</strong> Use the same SQLite FTS5 index implementation and point both adapters at the same database when they run on one host. <a href="https://github.com/Viditya/mcp-chaos-sandbox/pull/7">Viditya’s merged change</a> initializes the HTTP index from the configured database at startup and adds a regression test across the two adapters.</p>
+<div class="ledger"><strong>The acceptance check</strong><ol>
+<li>Write over HTTP. Read through the MCP function with the named namespace; confirm the same content hash and source metadata. A default-scope HTTP search does not return that document.</li>
+<li>Write through the MCP function. Search over HTTP and check the same document ID, hash and metadata.</li>
+<li>Delete through the MCP function. Confirm the HTTP search no longer returns the document.</li>
+</ol></div>
+<p><strong>Observed:</strong> The local Memory OS suite passed all 13 tests at the revision above, including these assertions. It exercises FastAPI through TestClient and calls the MCP tool functions directly with the same temporary database. It does not test transport, separate deployment instances, or team adoption.</p>
+<p><strong>Tradeoff:</strong> One local index avoids synchronizing two copies. If the interfaces move to separate hosts, this design needs an explicit shared storage owner, such as a retrieval service, and a transport test to verify the same contract across processes.</p>
+<p><a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/test_memory_os.py#L255-L276">Read the integration test</a> · <a href="https://github.com/Viditya/mcp-chaos-sandbox/blob/e51ef3052993427e6bd41a1d5d0dfd5d82d5f8cf/backend/main.py#L84-L95">Inspect HTTP startup</a></p>
+<pre aria-label="Memory OS verification command" tabindex="0"><code>python -m pytest -q backend/test_memory_os.py</code></pre>
+<p>Run from the pinned checkout after installing the sandbox backend test dependencies.</p>
+</section>
+</main><footer class="case-nav"><a href="./#projects">← Engineering builds</a><a href="./#contact">Discuss the design →</a></footer></body></html>
