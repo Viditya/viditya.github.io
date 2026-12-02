@@ -15,6 +15,37 @@
   <meta property="og:image:alt" content="Viditya Tyagi">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://viditya.github.io/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Viditya Tyagi",
+    "url": "https://viditya.github.io/",
+    "image": "https://viditya.github.io/photo.jpg",
+    "jobTitle": "Senior Software Engineer AI",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "M-Files"
+    },
+    "sameAs": [
+      "https://github.com/Viditya"
+    ],
+    "description": "Principal AI Systems Architect & Multi-Agent Engineer with 12+ years in Software Engineering & Enterprise AI.",
+    "knowsAbout": [
+      "Production multi-agent orchestration",
+      "Token-to-Rupee FinOps arbitrage",
+      "Model Context Protocol sandboxes",
+      "Azure AI Foundry",
+      "Azure Kubernetes Service",
+      "ROS 2",
+      "Raspberry Pi 5"
+    ]
+  }
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -102,43 +133,20 @@
           <div class="field"><label for="focus">Where do you need help?</label><select id="focus" name="focus" required><option value="">Select a focus</option><option>Multi-agent architecture</option><option>LLM / Azure cost optimization</option><option>MCP reliability and testing</option><option>Azure AI Foundry / AKS</option><option>Embodied AI / robotics</option><option>Engineering collaboration</option></select></div>
           <div class="field"><label for="challenge">Current system and main constraint</label><textarea id="challenge" name="challenge" required maxlength="700" placeholder="Stack, workload and the bottleneck you are seeing."></textarea></div>
           <div class="field"><label for="outcome">What outcome do you need?</label><input id="outcome" name="outcome" required maxlength="180" placeholder="A concrete target or decision you need to make."></div>
-          <button class="button" type="submit">Prepare my email brief <span aria-hidden="true">↗︎</span></button>
-          <p id="brief-help" class="help">This prepares a draft for your email app. Nothing is submitted or stored by this website. Review and send the email yourself. An email app is required.</p>
-          <p id="brief-status" class="status" role="status"></p><a id="draft-link" class="button secondary" hidden>Open email draft <span aria-hidden="true">↗︎</span></a>
+          <button class="button" type="submit">Prepare my project brief <span aria-hidden="true">↗︎</span></button>
+          <p id="brief-help" class="help">Prepare and copy your brief, or open it in your email app. Nothing is submitted or stored by this website. You review and send it yourself.</p>
+          <div id="brief-preview" class="brief-preview" hidden>
+            <label for="prepared-brief">Your prepared brief</label>
+            <textarea id="prepared-brief" readonly aria-describedby="preview-help" rows="9"></textarea>
+            <p id="preview-help" class="help">Send to viditya.tyagi@gmail.com. You can also select and copy this text manually.</p>
+            <div class="actions"><button id="copy-brief" class="button secondary" type="button">Copy brief</button><a id="draft-link" class="button secondary">Open email draft <span aria-hidden="true">↗︎</span></a></div>
+          </div>
+          <p id="brief-status" class="status" role="status"></p>
         </form>
       </div>
     </section>
   </main>
   <footer class="footer wrap"><p>Viditya Tyagi · Software Engineering &amp; Enterprise AI · Bengaluru</p><div class="footer-links"><a href="https://github.com/Viditya">GitHub <span aria-hidden="true">↗︎</span></a><a href="mailto:viditya.tyagi@gmail.com">Email <span aria-hidden="true">↗︎</span></a><a href="#main">Back to top <span aria-hidden="true">↑</span></a></div></footer>
-  <script>
-    const form = document.querySelector('#brief');
-    const draft = document.querySelector('#draft-link');
-    const status = document.querySelector('#brief-status');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const fields = new FormData(form);
-      const body = [
-        'Name: ' + fields.get('name'), 'Reply email: ' + fields.get('email'),
-        'Focus: ' + fields.get('focus'), '', 'Current system and constraint:',
-        fields.get('challenge'), '', 'Desired outcome:', fields.get('outcome')
-      ].join('\r\n');
-      draft.href = 'mailto:viditya.tyagi@gmail.com?subject=' +
-        encodeURIComponent('Architecture inquiry — ' + fields.get('focus')) +
-        '&body=' + encodeURIComponent(body);
-      draft.hidden = false;
-      status.textContent = 'Your draft is ready. Select Open email draft to review and send it in your email app. Nothing has been sent or saved by this website.';
-      draft.focus();
-    });
-    form.addEventListener('input', () => {
-      draft.hidden = true;
-      draft.removeAttribute('href');
-      status.textContent = '';
-    });
-    form.hidden = false;
-    const photo = document.querySelector('#profile-photo');
-    photo.addEventListener('error', () => { photo.hidden = true; });
-    if (photo.complete && photo.naturalWidth === 0) photo.hidden = true;
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
