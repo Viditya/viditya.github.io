@@ -24,7 +24,7 @@ export function parseAnswer(response) {
   const ids=new Set(SOURCES.map(source=>source.id));
   if (typeof answer.answer!=="string" || !answer.answer.trim() || answer.answer.length>6000 || !Array.isArray(answer.source_ids) || answer.source_ids.length>8 || answer.source_ids.some(id=>!ids.has(id)) || typeof answer.next_question!=="string" || answer.next_question.length>500) throw new Error("answer");
   const unique=[...new Set(answer.source_ids)];
-  return {...answer,source_ids:unique,sources:unique.map(id=>{const source=SOURCES.find(item=>item.id===id);return {id,title:source.title,url:source.url};})};
+  return {answer:answer.answer,next_question:answer.next_question,source_ids:unique,sources:unique.map(id=>{const source=SOURCES.find(item=>item.id===id);return {id,title:source.title,url:source.url};})};
 }
 function reserve(request,env) {
   const now=Date.now(), minute=Math.floor(now/60000), day=Math.floor(now/86400000);
@@ -37,6 +37,62 @@ function reserve(request,env) {
   attempts.set(dayKey,{bucket:minute,count:(attempts.get(dayKey)?.count||0)+1});
   return true;
 }
+
+function modelRoute(messages, env) {
+  const defaultRoute = {kind:"responses", model:env.OPENAI_MODEL, key:env.OPENAI_API_KEY};
+  const last = messages.at(-1).content.trim();
+  // Only obvious, one-turn FAQ/definition requests qualify. Unknown intent stays on the default.
+  const simple = messages.length===1 && last.length<=180 &&
+    /^(?:who is viditya\??|what is (?:kalki|mcp|memory os|graph ?rag|rag|fastapi|qdrant|idempotency)\??|(?:kalki|mcp|rag) (?:क्या है|kya hai)[?।]?)$/iu.test(last);
+  if(!simple) return [defaultRoute];
+  if(env.AGENT_FAST_MODEL && env.AGENT_FAST_URL && env.AGENT_FAST_API_KEY) {
+    try {
+      const url = new URL(env.AGENT_FAST_URL);
+      if(url.protocol==="https:" && !url.username && !url.password && !url.search && !url.hash && url.pathname.endsWith("/v1/chat/completions")) {
+        return [{kind:"chat", model:env.AGENT_FAST_MODEL, key:env.AGENT_FAST_API_KEY, url:url.href},defaultRoute];
+      }
+    } catch { /* A malformed optional route leaves the known model available. */ }
+  }
+  if(env.OPENAI_FAST_MODEL && env.OPENAI_FAST_MODEL!==env.OPENAI_MODEL)
+    return [{kind:"responses", model:env.OPENAI_FAST_MODEL, key:env.OPENAI_API_KEY},defaultRoute];
+  return [defaultRoute];
+}
+
+async function attemptModel(route, messages, schema, timeout) {
+  const system=SYSTEM+"\nApproved source records\n"+JSON.stringify(SOURCES);
+  const format={name:"portfolio_answer",strict:true,schema};
+  const payload=route.kind==="chat"
+    ? {model:route.model,max_tokens:700,messages:[{role:"system",content:system},...messages],
+        response_format:{type:"json_schema",json_schema:format}}
+    : {model:route.model,store:false,max_output_tokens:1600,instructions:system,input:messages,
+        text:{format:{type:"json_schema",...format}}};
+  let provider;
+  try {
+    provider=await fetch(route.url||"https://api.openai.com/v1/responses",{
+      method:"POST",headers:{authorization:"Bearer "+route.key,"content-type":"application/json"},
+      body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(timeout)
+    });
+  } catch(error) {
+    return {ok:false,timedOut:error?.name==="TimeoutError"||error?.name==="AbortError",reason:"network"};
+  }
+  if(!provider.ok) return {ok:false,reason:"upstream_"+provider.status};
+  try {
+    const data=await provider.json();
+    let normalized=data;
+    if(route.kind==="chat") {
+      const item=data.choices?.[0];
+      if(item?.message?.refusal||item?.finish_reason==="content_filter") return {ok:false,stop:true,reason:"refusal"};
+      if(item?.finish_reason!=="stop"||typeof item?.message?.content!=="string") throw new Error("incomplete");
+      normalized={status:"completed",output:[{type:"message",content:[{type:"output_text",text:item.message.content}]}]};
+    } else if(data.incomplete_details?.reason==="content_filter" || data.output?.some?.(item=>item?.content?.some?.(part=>part?.type==="refusal"))) {
+      return {ok:false,stop:true,reason:"refusal"};
+    }
+    return {ok:true,answer:parseAnswer(normalized)};
+  } catch {
+    return {ok:false,reason:"invalid_response"};
+  }
+}
+
 async function chat(request,env) {
   if(!env.OPENAI_API_KEY||!env.OPENAI_MODEL) return json({error:"The assistant is awaiting its model connection."},503);
   if(!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return json({error:"Send application/json."},415);
@@ -46,10 +102,16 @@ async function chat(request,env) {
   try{messages=validateMessages(JSON.parse(new TextDecoder().decode(raw)));}catch{return json({error:"Use 1–12 bounded user or assistant messages and end with a user question."},422);}
   if(!reserve(request,env)) return json({error:"The assistant has reached its request allowance. Please try later."},429);
   const ids=SOURCES.map(source=>source.id);
-  const payload={model:env.OPENAI_MODEL,store:false,max_output_tokens:1600,instructions:SYSTEM+"\nApproved source records\n"+JSON.stringify(SOURCES),input:messages,text:{format:{type:"json_schema",name:"portfolio_answer",strict:true,schema:{type:"object",additionalProperties:false,properties:{answer:{type:"string"},source_ids:{type:"array",items:{type:"string",enum:ids}},next_question:{type:"string"}},required:["answer","source_ids","next_question"]}}}};
-  let provider;
-  try{provider=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"authorization":"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});}catch{return json({error:"The model took too long. Please try later."},504);}
-  if(!provider.ok) return json({error:"The model could not complete this request. Please try later."},502);
-  try{return json(parseAnswer(await provider.json()));}catch{return json({error:"The model could not provide a verified response. Please try later."},502);}
+  const schema={type:"object",additionalProperties:false,properties:{answer:{type:"string"},source_ids:{type:"array",items:{type:"string",enum:ids}},next_question:{type:"string"}},required:["answer","source_ids","next_question"]};
+  const routes=modelRoute(messages,env);
+  let last;
+  for(let i=0;i<routes.length;i++){
+    last=await attemptModel(routes[i],messages,schema,routes.length===1?30000:i===0?8000:24000);
+    if(last.ok) return json(last.answer);
+    if(last.stop) return json({error:"The assistant could not answer this request."},422);
+    console.warn("portfolio_model_attempt_failed",{route:routes.length>1&&i===0?"fast":"default",reason:last.reason});
+  }
+  return last?.timedOut ? json({error:"The model took too long. Please try later."},504)
+    : json({error:"The model could not provide a verified response. Please try later."},502);
 }
 export default {async fetch(request,env){const url=new URL(request.url);if(request.method==="GET"&&url.pathname==="/")return new Response(PAGE,{headers:headers("text/html; charset=utf-8")});if(request.method==="GET"&&url.pathname==="/health")return json({configured:Boolean(env.OPENAI_API_KEY&&env.OPENAI_MODEL),rate_limit_scope:"isolate"});if(request.method==="POST"&&url.pathname==="/chat")return chat(request,env);return new Response("Not found",{status:404,headers:headers("text/plain; charset=utf-8")});}};

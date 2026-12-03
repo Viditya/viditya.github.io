@@ -55,6 +55,49 @@ globalThis.fetch=async()=>new Response(JSON.stringify(modelResponse({answer:"All
 const limited={...env,AGENT_MINUTE_REQUEST_LIMIT:"1"};
 assert.equal((await worker.fetch(request("limited"),limited)).status,200);
 assert.equal((await worker.fetch(request("limited"),limited)).status,429);
+
+const ask=(text,ip)=>new Request("https://agent.example/chat",{
+  method:"POST",headers:{"content-type":"application/json","cf-connecting-ip":ip},
+  body:JSON.stringify({messages:[{role:"user",content:text}]})
+});
+const output={answer:"Example valid answer.",source_ids:["profile"],next_question:""};
+const calls=[];
+globalThis.fetch=async (url,opts)=>{
+  const p=JSON.parse(opts.body);
+  calls.push({url,opts,p});
+  if(String(url).includes("model.example"))
+    return new Response(JSON.stringify({choices:[{finish_reason:"stop",message:{content:JSON.stringify(output)}}]}));
+  return new Response(JSON.stringify(modelResponse(output)));
+};
+const two={...env,OPENAI_FAST_MODEL:"test-fast"};
+assert.equal((await worker.fetch(ask("What is MCP?","fast"),two)).status,200);
+assert.deepEqual(calls.splice(0).map(x=>x.p.model),["test-fast"]);
+assert.equal((await worker.fetch(ask("Design a crash-safe multi-tenant MCP service","complex"),two)).status,200);
+assert.deepEqual(calls.splice(0).map(x=>x.p.model),["test-model"]);
+const custom={...env,AGENT_FAST_URL:"https://model.example/v1/chat/completions",
+  AGENT_FAST_MODEL:"owner-model",AGENT_FAST_API_KEY:"only-owner-model"};
+assert.equal((await worker.fetch(ask("MCP क्या है?","custom"),custom)).status,200);
+assert.equal(calls[0].opts.headers.authorization,"Bearer only-owner-model");
+assert.equal(calls[0].opts.redirect,"error");
+assert.equal(calls[0].p.response_format.type,"json_schema");
+assert.deepEqual(calls.splice(0).map(x=>x.p.model),["owner-model"]);
+assert.equal((await worker.fetch(ask("What is MCP?","unsafe-url"),{...custom,AGENT_FAST_URL:"http://model.example/v1/chat/completions"})).status,200);
+assert.deepEqual(calls.splice(0).map(x=>x.p.model),["test-model"]);
+
+globalThis.fetch=async (_url,opts)=>{
+  const {model}=JSON.parse(opts.body);calls.push(model);
+  return model==="test-fast" ? new Response("not available",{status:429})
+    : new Response(JSON.stringify(modelResponse(output)));
+};
+assert.equal((await worker.fetch(ask("Who is Viditya?","fallback"),two)).status,200);
+assert.deepEqual(calls.splice(0),["test-fast","test-model"]);
+
+globalThis.fetch=async (_url,opts)=>{
+  const {model}=JSON.parse(opts.body);calls.push(model);
+  return new Response(JSON.stringify({status:"completed",output:[{type:"message",content:[{type:"refusal",refusal:"refused"}]}]}));
+};
+assert.equal((await worker.fetch(ask("What is MCP?","refusal"),two)).status,422);
+assert.deepEqual(calls.splice(0),["test-fast"]);
 globalThis.fetch=originalFetch;
 
 console.log("worker boundary and provider tests passed");
