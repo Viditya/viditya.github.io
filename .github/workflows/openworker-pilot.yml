@@ -1,0 +1,27 @@
+name: OpenWorker read-only pilot
+on:
+  push:
+    branches: [experiment/openworker-portfolio-pilot]
+    paths:
+      - agent/openworker-pilot/**
+      - .github/workflows/openworker-pilot.yml
+permissions:
+  contents: read
+jobs:
+  local-harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Confirm a standard Linux runtime
+        run: |
+          node -v
+          test -r "/proc/$$/task/$$/children"
+      - name: Install pinned SDK and bundled native runtime
+        working-directory: agent/openworker-pilot
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check the native SDK with a loopback fixture only
+        working-directory: agent/openworker-pilot
+        run: npm test

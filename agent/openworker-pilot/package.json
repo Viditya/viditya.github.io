@@ -1,0 +1,1 @@
+{"name":"portfolio-openworker-eval","version":"0.0.1","private":true,"type":"module","scripts":{"test":"node --test portfolio.test.mjs"},"dependencies":{"@openworkerai/harness-sdk":"0.1.0-beta.5"}}
