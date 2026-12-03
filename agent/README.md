@@ -40,3 +40,12 @@ Release only after a real model and hosted service have passed evaluation. Recor
 worker.js is the production Cloudflare Worker source used by the ChatGPT Site. test_worker.mjs verifies its message boundary and approved-source enforcement. The FastAPI implementation carries broader failure and concurrency tests for the same HTTP contract. Deployment keeps the OpenAI key in a hosted secret and uses gpt-5.4-mini.
 
 The first hosted version is owner-private while live evaluations are pending. Its in-memory request counter is scoped to a Worker isolate. Public release requires a durable quota or an enforced OpenAI project budget before the portfolio links to it.
+
+## Optional model routing (hosted Worker)
+
+The visitor-facing /chat API stays unchanged. A conservative deterministic node routes recognized single-turn FAQs to an optional cheaper model. Everything else uses the existing OpenAI model. If a fast attempt fails or returns malformed output, the Worker can make one fallback to the default; refusals never trigger fallback. Each route enforces the same answer schema and approved-source list. Provider failure logs include only the route and failure class, not prompts or credentials.
+
+- Same OpenAI project: set OPENAI_FAST_MODEL to an available, benchmarked cheaper Responses model; reuse the existing server-side OpenAI credential.
+- Your model: configure AGENT_FAST_MODEL, AGENT_FAST_URL (full HTTPS /v1/chat/completions URL), and AGENT_FAST_API_KEY (separate secret). The endpoint must support structured JSON responses. Redirects are rejected. Enable this only for a vetted endpoint following your data-handling policy. The worker sends portfolio source data and the submitted question to that provider.
+- Leave optional settings unset to preserve the current single-model behavior. The FastAPI reference does not implement this Worker change.
+- Before enabling: test both routes with a live model in the signed-in owner-only site, verify Hindi and English behavior and response fidelity, and compare cost per accepted answer including fallback. The existing isolate counter is not a hard spend cap. Public launch needs a durable ledger that reserves each upstream attempt against per-account entitlements and a global cost cap. Billing is not implemented here.
