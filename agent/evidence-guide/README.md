@@ -1,0 +1,11 @@
+# Portfolio Evidence Guide (offline experiment)
+
+The previous OpenWorker prototype checks citation IDs, not whether free-form model wording follows from those citations. This separate, narrower public-Q&A candidate never renders model prose. It supports three reviewed engineering topics (retry semantics, evidence contracts, lexical benchmark), each in English and Hindi with selected Hinglish aliases. It does not claim to solve arbitrary questions or verify a live deployment. Neither the existing Worker nor the existing SDK pilot is changed.
+
+**Try it:** Download the CI artifact `portfolio-evidence-guide`, unzip and open `Portfolio-Evidence-Guide.html` in a JavaScript-capable browser. Choose a question or enter one of its accepted wordings. The guide runs fully offline, including in airplane mode. Source links open only when you choose them and require internet. Android system HTML previewers that disable scripts may require “Open with → browser”. Chrome desktop is smoke-tested; physical handset not verified.
+
+**Data boundary:** No provider, cookies, sign-in, analytics, server, chat history or input storage. No permission prompt. Strict full-question lookup deliberately abstains rather than ignoring extra clauses or negation. Cards and answers are not equivalence classes for arbitrary paraphrases. It returns fixed English excerpts from the public source records, or a fixed Hindi translation, plus the approved title/URL. English is extractive; Hindi meaning is maintained by editorial review, not proved by checksums. Missing evidence and unrelated questions are not assigned a citation. This prevents *model-originated* invented claims by construction, not errors in the original source or translation.
+
+**Maintenance:** Review original evidence when refreshing cards, and recheck translations and scope. The build checks a digest of ID, title, link and full text to prevent silently serving source-changed assertions. Consumer pages should not treat free-text results from the older SDK as equivalent to this route. No merge, runtime install or deployment is needed to evaluate.
+
+From this directory: `node --test guide.test.mjs`; `node guide.mjs Portfolio-Evidence-Guide.html`. Node 22 for the optional Chrome smoke script.

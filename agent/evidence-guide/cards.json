@@ -1,0 +1,52 @@
+[
+  {
+    "id": "retry",
+    "pin": "bcda4f85eef26756afa25717d44c874c68855303b78d437380bb26e8ec8cb7bc",
+    "en": "Does KALKI guarantee exactly-once external delivery?",
+    "hi": "क्या KALKI बाहरी सेवा में काम ठीक एक बार होने की गारंटी देता है?",
+    "aliases": [
+      "Does KALKI guarantee exactly once?",
+      "What happens if a tool finishes but the worker crashes before saving its result?",
+      "Kalki retry pe double execution rokta hai kya?"
+    ],
+    "quotes": [
+      "Completed requests replay saved telemetry.",
+      "Interrupted reservations remain pending and reject retries.",
+      "Probe does not execute an external side effect.",
+      "Exactly-once external delivery is unproven."
+    ],
+    "hindi": "नहीं, यह गारंटी साबित नहीं हुई है। पूरी हुई request पर सहेजा गया नतीजा मिलता है। बीच में रुकी request pending रहती है और retry रुकती है। परीक्षण ने किसी बाहरी सेवा में काम करके नहीं देखा।"
+  },
+  {
+    "id": "contracts",
+    "pin": "d6b4fc43515adb8f71683c0677e6340e8bdd9f67762398ec5fa6a314b7609691",
+    "en": "What did the shared-contract tests actually verify?",
+    "hi": "साझा contract के परीक्षण ने क्या जाँचा?",
+    "aliases": [
+      "What did the FastAPI and MCP tests verify?",
+      "KALKI contract tests ne kya verify kiya?"
+    ],
+    "quotes": [
+      "FastAPI and MCP use the same LocalKnowledgeIndex implementation.",
+      "TestClient writes over HTTP and directly invokes MCP functions to check document hashes, metadata, namespaces and deletion.",
+      "This test does not cover separate host deployment, MCP transport, independent team adoption or production load."
+    ],
+    "hindi": "FastAPI और MCP उसी LocalKnowledgeIndex का उपयोग करते हैं। टेस्ट ने HTTP से लिखा और MCP functions को सीधे बुलाकर hashes, metadata, namespaces और deletion जाँचे। अलग-अलग hosts, वास्तविक MCP transport और production load नहीं जाँचे गए।"
+  },
+  {
+    "id": "benchmark",
+    "pin": "8fbf1fcd045e8cc45a4e54b1cece9ea9d62a6066c29db7ff46f0962c873ddb82",
+    "en": "Does the retrieval benchmark prove production performance?",
+    "hi": "क्या retrieval benchmark से production performance साबित होती है?",
+    "aliases": [
+      "How large was the retrieval benchmark?",
+      "Benchmark production performance prove karta hai kya?"
+    ],
+    "quotes": [
+      "10 synthetic documents and 10 queries.",
+      "Both resident lexical scan and SQLite FTS5 retrieve a relevant document at rank1 for all queries.",
+      "Tiny synthetic corpus cannot establish production performance, semantic quality, cost savings or index crossover size."
+    ],
+    "hindi": "नहीं। 10 कृत्रिम documents और 10 queries पर दोनों तरीकों ने हर बार एक उपयोगी document पहले स्थान पर लौटाया। इससे बड़े production workload की गति, semantic quality या लागत की बचत साबित नहीं होती।"
+  }
+]

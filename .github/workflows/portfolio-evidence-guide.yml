@@ -1,0 +1,33 @@
+name: Portfolio offline evidence guide
+on:
+  push:
+    branches: [experiment/portfolio-evidence-guide]
+    paths: ['agent/evidence-guide/**', 'agent/openworker-pilot/sources.json', '.github/workflows/portfolio-evidence-guide.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: agent/evidence-guide
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source grounding and refusal behavior
+        run: node --test guide.test.mjs
+      - name: Build standalone browser file
+        run: node guide.mjs Portfolio-Evidence-Guide.html
+      - name: Exercise the real English and Hindi browser UI offline
+        run: node --test chrome.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-evidence-guide
+          path: agent/evidence-guide/Portfolio-Evidence-Guide.html
+          if-no-files-found: error
+          retention-days: 14
