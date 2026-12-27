@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b110f">
+  <meta name="theme-color" content="#080d0b">
   <title>Viditya Tyagi — Principal AI Systems Architect &amp; Multi-Agent Engineer</title>
-  <meta name="description" content="Viditya Tyagi: 12+ years in Software Engineering &amp; Enterprise AI. Multi-agent orchestration, LLM FinOps, MCP sandboxes, Azure infrastructure and embodied AI.">
+  <meta name="description" content="Viditya Tyagi: 13+ years in technology, including 3+ years leading Generative AI. Multi-agent orchestration, RAG, MCP guardrails, Azure AI Foundry, C#/.NET, Python and embodied AI.">
   <link rel="canonical" href="https://viditya.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Viditya Tyagi — Principal AI Systems Architect">
-  <meta property="og:description" content="Production multi-agent systems. Token-to-Rupee FinOps. Deterministic verification. Explore the engineering builds.">
+  <meta property="og:description" content="Production multi-agent systems. Token-to-Rupee FinOps. Deterministic verification. Explore the engineering builds and daily learnings lab.">
   <meta property="og:url" content="https://viditya.github.io/">
   <meta property="og:image" content="https://viditya.github.io/photo.jpg">
   <meta property="og:image:alt" content="Viditya Tyagi">
   <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
 {
@@ -25,23 +28,24 @@
     "name": "Viditya Tyagi",
     "url": "https://viditya.github.io/",
     "image": "https://viditya.github.io/photo.jpg",
-    "jobTitle": "Senior Software Engineer AI",
+    "jobTitle": "Senior Software Engineer, AI",
     "worksFor": {
       "@type": "Organization",
       "name": "M-Files"
     },
     "sameAs": [
-      "https://github.com/Viditya"
+      "https://github.com/Viditya",
+      "https://www.linkedin.com/in/viditya"
     ],
-    "description": "Principal AI Systems Architect & Multi-Agent Engineer with 12+ years in Software Engineering & Enterprise AI.",
+    "description": "Hands-on AI engineer with 13+ years in technology, including 3+ years designing and leading Generative AI solutions on Azure.",
     "knowsAbout": [
       "Production multi-agent orchestration",
-      "Token-to-Rupee FinOps arbitrage",
-      "Model Context Protocol sandboxes",
-      "Azure AI Foundry",
-      "Azure Kubernetes Service",
-      "ROS 2",
-      "Raspberry Pi 5"
+      "RAG and hybrid semantic search",
+      "Model Context Protocol (MCP) guardrails",
+      "Azure AI Foundry and Azure Functions",
+      "Python, FastAPI, LangChain, C#/.NET",
+      "LLM evaluation and Terraform CI/CD",
+      "ROS 2 and Raspberry Pi 5"
     ]
   }
 }
@@ -53,110 +57,465 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">VT</span>Viditya Tyagi</a>
       <div class="nav-links">
-        <a href="#projects">Engineering builds</a><a href="#skills">Expertise</a>
-        <a class="nav-cta" href="#contact">Discuss your architecture <span aria-hidden="true">↗︎</span></a>
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="learnings.html">Learnings</a>
+        <a href="#skills">Expertise</a>
+        <a class="nav-cta" href="#contact">Start a brief <span aria-hidden="true">↗︎</span></a>
       </div>
       <details class="mobile-nav">
         <summary>Menu</summary>
-        <div class="mobile-links"><a href="#projects">Engineering builds</a><a href="#skills">Expertise</a><a href="#contact">Discuss your architecture</a></div>
+        <div class="mobile-links">
+          <a href="#projects">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="learnings.html">Learnings</a>
+          <a href="#skills">Expertise</a>
+          <a href="#contact">Discuss your architecture</a>
+        </div>
       </details>
     </nav>
   </header>
+
   <main id="main">
     <section id="bio" class="hero wrap" aria-labelledby="hero-title">
       <div>
         <p class="eyebrow">Enterprise AI / Multi-agent systems / Bengaluru</p>
         <h1 id="hero-title">Viditya Tyagi<span class="accent" aria-hidden="true">.</span></h1>
         <p class="role">Principal AI Systems Architect &amp; Multi-Agent Engineer</p>
-        <p class="hero-copy">I engineer production multi-agent systems with deterministic verification, durable memory and cost-aware model routing. From MCP sandboxes to embodied AI.</p>
-        <div class="actions"><a class="button" href="#contact">Discuss your AI architecture <span aria-hidden="true">↗︎</span></a><a class="button secondary" href="kalki.html">Read the KALKI retry case study</a></div>
-        <p class="hero-note">12+ years in Software Engineering &amp; Enterprise AI.<br>Currently Senior Software Engineer AI at M-Files.</p>
+        <p class="hero-copy">I engineer production RAG, semantic search and multi-agent systems from prototype through deployment—with deterministic verification, guardrails, durable memory and LLM evaluation across enterprise and regulated domains.</p>
+        <div class="actions">
+          <a class="button" href="#contact">Discuss your AI architecture <span aria-hidden="true">↗︎</span></a>
+          <a class="button secondary" href="kalki.html">KALKI case study</a>
+          <a class="button ghost" href="learnings.html">Learnings Lab <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta" aria-label="Career summary">
+          <span><strong>13+ years</strong> Technology &amp; Enterprise AI (3+ yrs GenAI)</span>
+          <span><strong>Current:</strong> Senior Software Engineer, AI · M-Files</span>
+          <span><strong>Domains:</strong> Life Sciences, Manufacturing, Retail, FMCG</span>
+        </div>
       </div>
       <figure>
-        <div class="portrait"><span class="initials" aria-hidden="true">VT</span><img id="profile-photo" src="photo.jpg" alt="Viditya Tyagi" width="480" height="600" fetchpriority="high" decoding="async"></div>
-        <figcaption class="portrait-caption"><span>Software meets physical intelligence.</span><span>Bengaluru, IN</span></figcaption>
+        <div class="portrait">
+          <span class="initials" aria-hidden="true">VT</span>
+          <img id="profile-photo" src="photo.jpg" alt="Viditya Tyagi" width="480" height="600" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="portrait-caption">
+          <span>Software meets physical intelligence.</span>
+          <span>Bengaluru, IN</span>
+        </figcaption>
       </figure>
     </section>
-    <div class="experience wrap" aria-label="Professional experience">
-      <p class="eyebrow">Enterprise experience</p><strong>M-Files <span class="muted">/ Current</span></strong><strong>McKinsey</strong><strong>TCS</strong><strong>Birlasoft</strong>
+
+    <div class="experience-strip wrap" aria-label="Enterprise experience">
+      <p class="eyebrow">Enterprise experience</p>
+      <strong>M-Files <span class="muted">/ Current</span></strong>
+      <strong>Birlasoft</strong>
+      <strong>McKinsey</strong>
+      <strong>TCS</strong>
     </div>
+
     <section id="projects" class="section wrap" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / Proof of work</p><h2 id="work-title">Inside the engineering.</h2></div><p>Four builds spanning agent orchestration, protocol testing, multimodal cognition and physical AI.</p></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Proof of work</p>
+          <h2 id="work-title">Inside the engineering.</h2>
+        </div>
+        <p>Four builds spanning agent orchestration, protocol reliability, multimodal cognition and physical AI.</p>
+      </div>
       <div class="grid">
         <article class="card">
-          <div class="card-top"><p class="eyebrow">Agentic infrastructure</p><span class="number" aria-hidden="true">01</span></div>
+          <div class="card-top">
+            <p class="eyebrow">Agentic infrastructure</p>
+            <span class="number" aria-hidden="true">01</span>
+          </div>
           <h3>Project KALKI</h3>
           <p>An autonomous multi-model cognitive engine and agentic kernel harness with three-tier anti-forgetting memory, deterministic verification gates and FinOps model routing.</p>
-          <ul class="tags" aria-label="KALKI capabilities"><li>Multi-model orchestration</li><li>3-tier memory</li><li>Verification gates</li></ul>
-          <a class="card-link" href="kalki.html">Inspect a failed worker and its retry →</a>
-          <a class="card-link" href="kalki.html#shared-evidence">See the evidence contract across FastAPI and MCP →</a>
-
-          <a class="project-inquiry" href="#contact" data-project="Project KALKI" data-focus="Multi-agent architecture">Discuss KALKI <span aria-hidden="true">→</span></a>
+          <ul class="tags" aria-label="KALKI capabilities">
+            <li>Multi-model orchestration</li>
+            <li>3-tier memory</li>
+            <li>Verification gates</li>
+          </ul>
+          <div class="card-links">
+            <a class="card-link" href="kalki.html">Inspect a failed worker and its retry →</a>
+            <a class="card-link" href="kalki.html#shared-evidence">See the evidence contract across FastAPI and MCP →</a>
+            <a class="project-inquiry" href="#contact" data-project="Project KALKI" data-focus="Multi-agent architecture">Discuss KALKI <span aria-hidden="true">→</span></a>
+          </div>
         </article>
+
         <article class="card">
-          <div class="card-top"><p class="eyebrow">Reliability engineering</p><span class="number" aria-hidden="true">02</span></div>
+          <div class="card-top">
+            <p class="eyebrow">Reliability engineering</p>
+            <span class="number" aria-hidden="true">02</span>
+          </div>
           <h3>MCP Chaos Sandbox</h3>
           <p>A Docker-based deterministic agent testing and fault-injection environment for validating Model Context Protocol servers under production load.</p>
-          <ul class="tags" aria-label="MCP Sandbox technologies"><li>Docker</li><li>MCP</li><li>Fault injection</li></ul>
-          <a class="card-link" href="https://github.com/Viditya/mcp-chaos-sandbox">Inspect the GitHub repository <span aria-hidden="true">↗︎</span></a>
-
-          <a class="project-inquiry" href="#contact" data-project="MCP Chaos Sandbox" data-focus="MCP reliability and testing">Discuss MCP reliability <span aria-hidden="true">→</span></a>
+          <ul class="tags" aria-label="MCP Sandbox technologies">
+            <li>Docker</li>
+            <li>MCP</li>
+            <li>Fault injection</li>
+          </ul>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/Viditya/mcp-chaos-sandbox">Inspect the GitHub repository <span aria-hidden="true">↗︎</span></a>
+            <a class="project-inquiry" href="#contact" data-project="MCP Chaos Sandbox" data-focus="MCP reliability and testing">Discuss MCP reliability <span aria-hidden="true">→</span></a>
+          </div>
         </article>
+
         <article class="card">
-          <div class="card-top"><p class="eyebrow">Multimodal cognition</p><span class="number" aria-hidden="true">03</span></div>
+          <div class="card-top">
+            <p class="eyebrow">Multimodal cognition</p>
+            <span class="number" aria-hidden="true">03</span>
+          </div>
           <h3>PragyanOS</h3>
           <p>A modular Python/FastAPI and Qdrant multimodal cognitive engine for curiosity-driven interactive storytelling and adaptive learning.</p>
-          <ul class="tags" aria-label="PragyanOS technologies"><li>Python / FastAPI</li><li>Qdrant</li><li>Adaptive learning</li></ul>
-          <details><summary>Explore the architecture</summary><p>The engineering focus: connect multimodal interaction, retrieval and modular cognitive services for learning experiences that respond to curiosity.</p></details>
-
+          <ul class="tags" aria-label="PragyanOS technologies">
+            <li>Python / FastAPI</li>
+            <li>Qdrant</li>
+            <li>Adaptive learning</li>
+          </ul>
+          <details>
+            <summary>Explore the architecture</summary>
+            <p>The engineering focus: connect multimodal interaction, retrieval and modular cognitive services for learning experiences that respond to curiosity.</p>
+          </details>
           <a class="project-inquiry" href="#contact" data-project="PragyanOS" data-focus="Engineering collaboration">Discuss PragyanOS <span aria-hidden="true">→</span></a>
         </article>
+
         <article class="card">
-          <div class="card-top"><p class="eyebrow">Embodied intelligence</p><span class="number" aria-hidden="true">04</span></div>
+          <div class="card-top">
+            <p class="eyebrow">Embodied intelligence</p>
+            <span class="number" aria-hidden="true">04</span>
+          </div>
           <h3>AetherSpatial</h3>
           <p>An embodied physical-AI robotics stack running ROS 2, OpenCV and two-axis pan-tilt vision on Raspberry Pi 5.</p>
-          <ul class="tags" aria-label="AetherSpatial technologies"><li>ROS 2</li><li>OpenCV</li><li>Raspberry Pi 5</li></ul>
-          <details><summary>Explore the architecture</summary><p>The engineering focus: integrate visual perception and two-axis camera motion in a physical robotics stack.</p></details>
-
+          <ul class="tags" aria-label="AetherSpatial technologies">
+            <li>ROS 2</li>
+            <li>OpenCV</li>
+            <li>Raspberry Pi 5</li>
+          </ul>
+          <details>
+            <summary>Explore the architecture</summary>
+            <p>The engineering focus: integrate visual perception and two-axis camera motion in a physical robotics stack.</p>
+          </details>
           <a class="project-inquiry" href="#contact" data-project="AetherSpatial" data-focus="Embodied AI / robotics">Discuss embodied AI <span aria-hidden="true">→</span></a>
         </article>
       </div>
+      <div class="applied-wrap">
+        <div class="panel-heading">
+          <h3>Selected applied AI projects</h3>
+          <span class="timeline-meta">From resume</span>
+        </div>
+        <ul class="applied-grid" aria-label="Additional applied AI projects">
+          <li class="applied-item">
+            <h4>ClinicaSage</h4>
+            <p>Natural-language analytics over clinical trial data: an LLM turns questions into SQL and charts.</p>
+            <ul class="tags" aria-label="ClinicaSage technologies"><li>Python</li><li>LangChain</li><li>Azure OpenAI</li><li>FastAPI</li><li>React</li></ul>
+          </li>
+          <li class="applied-item">
+            <h4>Support Resolution RAG Assistant</h4>
+            <p>Moved an internal support assistant from TF-IDF to Azure OpenAI embeddings and vector stores for semantic search in Python.</p>
+            <ul class="tags" aria-label="Support RAG technologies"><li>Python</li><li>Azure OpenAI</li><li>Vector search</li></ul>
+          </li>
+          <li class="applied-item">
+            <h4>PowerBI Co-Pilot &amp; VoC Intelligence</h4>
+            <p>Generative Q&amp;A over reports and customer feedback using Azure OpenAI, LangChain, FastAPI, AI Search and knowledge graphs.</p>
+            <ul class="tags" aria-label="PowerBI Co-Pilot technologies"><li>AI Search</li><li>Knowledge graphs</li><li>FastAPI</li></ul>
+          </li>
+        </ul>
+      </div>
     </section>
-    <section id="skills" class="section wrap" aria-labelledby="expertise-title">
-      <div class="feature">
-        <div><p class="eyebrow">02 / Token-to-Rupee FinOps</p><p class="role">Cost per successful task</p><p class="metric-label">Compare routes on the same workload.</p></div>
-        <div><h2 id="expertise-title">When is a cheaper model actually cheaper?</h2><p>Count retries and verification calls in the bill. Compare total spend per accepted result, then check whether latency and answer quality still meet the target.</p>
-          <ul class="tags capabilities" aria-label="Core expertise"><li>Production multi-agent orchestration</li><li>MCP sandboxes</li><li>Azure AI Foundry / AKS</li><li>FinOps model routing</li><li>ROS 2 / Raspberry Pi 5</li></ul>
-          <div class="actions"><a class="button secondary" href="#contact">Discuss your cost constraints <span aria-hidden="true">↗︎</span></a></div>
+
+    <section id="experience" class="section wrap" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / Experience &amp; active tasks</p>
+          <h2 id="experience-title">Where the work is built.</h2>
+        </div>
+        <p>Enterprise engineering background paired with verifiable public commits and prototypes from ongoing work.</p>
+      </div>
+      <div class="split-layout">
+        <div>
+          <div class="panel-heading">
+            <h3>Career trajectory</h3>
+            <span class="timeline-meta">13+ yrs</span>
+          </div>
+          <ol class="timeline" aria-label="Career history">
+            <li class="timeline-item is-current">
+              <div class="timeline-head">
+                <h3>M-Files</h3>
+                <span class="timeline-meta">Feb 2025 – Present · Bengaluru</span>
+              </div>
+              <p class="timeline-role">Senior Software Engineer, AI</p>
+              <ul class="timeline-points">
+                <li><strong>Agentic AI:</strong> Engineer the multi-agent service behind M-Files Aino (C#/.NET, Azure Functions, Microsoft Foundry), building agent tools and memory.</li>
+                <li><strong>RAG &amp; search:</strong> Shipped a structured-filter language for agent-driven search within a rank-fusion pipeline with access-control checks.</li>
+                <li><strong>Guardrails:</strong> Implemented JWT validation for the MCP server, conversation ownership checks, and prompt-injection protection for email content.</li>
+                <li><strong>Evaluation &amp; delivery:</strong> Stress-test agents for reliability; merged 30+ PRs in 2026 with CI/CD, automated tests, and Application Insights monitoring.</li>
+                <li><strong>Applied R&amp;D &amp; leadership:</strong> Built Python prototypes reading engineering drawings with Gemini Robotics-ER 2 and Azure AI (Terraform), and guide a five-person team.</li>
+              </ul>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-head">
+                <h3>Birlasoft Ltd.</h3>
+                <span class="timeline-meta">Nov 2023 – Feb 2025</span>
+              </div>
+              <p class="timeline-role">Technical Lead, Generative AI</p>
+              <ul class="timeline-points">
+                <li>Partnered with Manufacturing and Retail clients to scope, architect, and deploy GenAI applications and decision-support tools.</li>
+                <li>Built RAG solutions over structured and unstructured data using Python, LangChain, Azure OpenAI, Azure AI Search, vector databases, and knowledge graphs.</li>
+              </ul>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-head">
+                <h3>McKinsey &amp; Company</h3>
+                <span class="timeline-meta">Feb 2022 – Apr 2023</span>
+              </div>
+              <p class="timeline-role">Capabilities and Insights Analyst</p>
+              <ul class="timeline-points">
+                <li>Built production-grade price elasticity and predictive modeling pipelines for global FMCG and Retail clients (data checks, POS processing, promotion alignment, forecasting).</li>
+                <li>Improved model accuracy by 5%–8% for two clients through fine-tuning and feature engineering.</li>
+              </ul>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-head">
+                <h3>Tata Consultancy Services</h3>
+                <span class="timeline-meta">Mar 2013 – Jan 2022</span>
+              </div>
+              <p class="timeline-role">Information Technology Analyst</p>
+              <ul class="timeline-points">
+                <li>Engineered data processing pipelines, audit trails, and monitoring dashboards for clinical trials of medical products.</li>
+                <li>Built web applications and integrated data management systems streamlining SKU import and export workflows.</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="edu-block">
+            <div class="panel-heading">
+              <h3>Education</h3>
+            </div>
+            <ul class="edu-list" aria-label="Education">
+              <li class="edu-item">
+                <strong>PG Diploma in ML &amp; AI</strong>
+                <span>IIIT Bengaluru · Deep Learning, NLP, Optimization</span>
+                <span class="timeline-meta">2020 – 2021</span>
+              </li>
+              <li class="edu-item">
+                <strong>B.Tech. in Computer Science</strong>
+                <span>UP Technical University, Lucknow</span>
+                <span class="timeline-meta">2008 – 2012</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-heading">
+            <h3>Recent public engineering log</h3>
+            <a href="https://github.com/Viditya?tab=repositories">All repos ↗︎</a>
+          </div>
+          <ul class="work-log" aria-label="Recent public engineering tasks">
+            <li class="log-item">
+              <div class="log-top">
+                <span class="badge source-task">mcp-chaos-sandbox · PR #83</span>
+                <span class="log-date">2026-12-09</span>
+              </div>
+              <a class="log-title" href="https://github.com/Viditya/mcp-chaos-sandbox/commit/c0554bb">Verify restart after losing a committed deadline response</a>
+              <p class="log-desc">Added recovery tests covering lost acknowledgments after a local commit.</p>
+            </li>
+            <li class="log-item">
+              <div class="log-top">
+                <span class="badge source-task">mcp-chaos-sandbox · PR #82</span>
+                <span class="log-date">2026-12-09</span>
+              </div>
+              <a class="log-title" href="https://github.com/Viditya/mcp-chaos-sandbox/commit/2d5d7a1">Reject contradictory synthetic run status before display</a>
+              <p class="log-desc">Enforced evidence consistency invariants prior to surfacing run telemetry.</p>
+            </li>
+            <li class="log-item">
+              <div class="log-top">
+                <span class="badge source-task">mcp-chaos-sandbox · PR #80</span>
+                <span class="log-date">2026-12-09</span>
+              </div>
+              <a class="log-title" href="https://github.com/Viditya/mcp-chaos-sandbox/commit/3be09e9">Checkpoint replay after abrupt process exits</a>
+              <p class="log-desc">Verified outbox checkpoint replay behavior under hard exits and trace allowlisting.</p>
+            </li>
+            <li class="log-item">
+              <div class="log-top">
+                <span class="badge source-engineering">viditya.github.io · PR #7</span>
+                <span class="log-date">2026-12-04</span>
+              </div>
+              <a class="log-title" href="https://github.com/Viditya/viditya.github.io/tree/main/agent">Source-backed portfolio assistant service</a>
+              <p class="log-desc">FastAPI and Cloudflare Worker APIs sharing one approved-source evidence contract.</p>
+            </li>
+            <li class="log-item">
+              <div class="log-top">
+                <span class="badge source-task">kindred · Prototype</span>
+                <span class="log-date">2026-11-14</span>
+              </div>
+              <a class="log-title" href="https://github.com/Viditya/kindred">Kindred — IBM Bob BOBaTHON prototype</a>
+              <p class="log-desc">Prototype for finding people to meet through shared interests and intent.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <section id="learnings" class="section wrap" aria-labelledby="learnings-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / Learnings lab</p>
+          <h2 id="learnings-title">Notes, talks &amp; active study.</h2>
+        </div>
+        <p>A structured log separating published engineering notes from daily YouTube research and KodeKloud AI / MLOps labs in queue.</p>
+      </div>
+      <ul id="learnings-preview" class="learnings-grid" aria-label="Latest learnings preview">
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-engineering">Engineering note</span>
+            <span class="learning-date">2026-12-02</span>
+          </div>
+          <h3>When can an agent retry?</h3>
+          <p>Reproducible SQLite idempotency replay comparing completed retries, payload conflicts, and interrupted reservations.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="kalki.html">Read the case study →</a>
+            <span class="learning-status">Published</span>
+          </div>
+        </li>
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-kodekloud status-queued">KodeKloud</span>
+            <span class="learning-date">2026-12-27</span>
+          </div>
+          <h3>AI / MLOps &amp; agent infrastructure</h3>
+          <p>Active study track covering serving, observability, evaluation pipelines, and container patterns for production agents.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="learnings.html#note-builder">Log a completed lab →</a>
+            <span class="learning-status">Study queue</span>
+          </div>
+        </li>
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-youtube">YouTube</span>
+            <span class="learning-date">2026-12-27</span>
+          </div>
+          <h3>Google Antigravity mobile &amp; remote AI agents</h3>
+          <p>Walkthrough of 13 features: remote agents from mobile, photo-to-theme UI, quota visibility, BYO API keys, forking risky ideas, and model routing.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="https://youtu.be/t8ScbZtHnZ4">Watch on YouTube →</a>
+            <span class="learning-status">Logged note</span>
+          </div>
+        </li>
+      </ul>
+      <div class="section-foot">
+        <p>Driven by a static JSON log (<a href="data/learnings.json">data/learnings.json</a>) so new tasks, videos and KodeKloud labs can be added cleanly.</p>
+        <a class="button secondary" href="learnings.html">Explore full Learnings Lab <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="skills" class="section wrap" aria-labelledby="expertise-title">
+      <div class="feature">
+        <div>
+          <p class="eyebrow">04 / Token-to-Rupee FinOps</p>
+          <p class="role">Cost per successful task</p>
+          <p class="metric-label">Compare routes on the same workload before optimizing headline token prices.</p>
+        </div>
+        <div>
+          <h2 id="expertise-title">When is a cheaper model actually cheaper?</h2>
+          <p>Count retries and verification calls in the bill. Compare total spend per accepted result, then check whether latency and answer quality still meet the target.</p>
+          <div class="capability-grid" aria-label="Core expertise domains">
+            <div class="capability-group">
+              <h3>Generative &amp; Agentic AI</h3>
+              <p>Azure OpenAI, Claude, Gemini, multi-agent orchestration, MCP guardrails, tool calling, LangChain, prompt-injection defense.</p>
+            </div>
+            <div class="capability-group">
+              <h3>Retrieval &amp; APIs</h3>
+              <p>Hybrid &amp; semantic search, Azure AI Search, Algolia, LlamaIndex, knowledge graphs, Python/FastAPI, C#/.NET, gRPC.</p>
+            </div>
+            <div class="capability-group">
+              <h3>Cloud, Security &amp; LLMOps</h3>
+              <p>Azure Functions, AI Foundry, Key Vault, Document Intelligence, JWT/OAuth 2.0, Terraform, GitHub Actions, LLM evaluation, Application Insights.</p>
+            </div>
+            <div class="capability-group">
+              <h3>ML &amp; Embodied AI</h3>
+              <p>PyTorch, TensorFlow, Scikit-learn, predictive modeling, anomaly detection, ROS 2, OpenCV on Raspberry Pi 5.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="#contact">Discuss your cost constraints <span aria-hidden="true">↗︎</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="section wrap" aria-labelledby="contact-title">
       <div class="contact-grid">
-        <div class="contact-copy"><p class="eyebrow">03 / Start with the constraint</p><h2 id="contact-title">What is holding your AI system back?</h2><p>Agent reliability, inference spend, MCP integration or Azure infrastructure? Share the current system, the bottleneck and the outcome you need.</p><a class="direct" href="mailto:viditya.tyagi@gmail.com">viditya.tyagi@gmail.com <span aria-hidden="true">↗︎</span></a><p>Prefer a direct introduction? Email works too. No account or booking service required.</p><noscript><p class="help">The brief helper requires JavaScript. <a href="mailto:viditya.tyagi@gmail.com">Email Viditya directly</a>.</p></noscript></div>
+        <div class="contact-copy">
+          <p class="eyebrow">05 / Start with the constraint</p>
+          <h2 id="contact-title">What is holding your AI system back?</h2>
+          <p>Agent reliability, inference spend, MCP integration or Azure infrastructure? Share the current system, the bottleneck and the outcome you need.</p>
+          <a class="direct" href="mailto:viditya.tyagi@gmail.com">viditya.tyagi@gmail.com <span aria-hidden="true">↗︎</span></a>
+          <p>Prefer a direct introduction? Email works too. No account or booking service required.</p>
+          <noscript><p class="help">The brief helper requires JavaScript. <a href="mailto:viditya.tyagi@gmail.com">Email Viditya directly</a>.</p></noscript>
+        </div>
         <form id="brief" aria-describedby="brief-help" hidden>
           <div class="fields">
-            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"></div>
-            <div class="field"><label for="email">Reply email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="email">Reply email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+            </div>
           </div>
-          <div class="field"><label for="focus">Where do you need help?</label><select id="focus" name="focus" required><option value="">Select a focus</option><option>Multi-agent architecture</option><option>LLM / Azure cost optimization</option><option>MCP reliability and testing</option><option>Azure AI Foundry / AKS</option><option>Embodied AI / robotics</option><option>Engineering collaboration</option></select></div>
-          <div class="field"><label for="project">Project reference (optional)</label><input id="project" name="project" maxlength="80" placeholder="Choose a project above, or leave blank."></div>
-          <div class="field"><label for="challenge">Current system and main constraint</label><textarea id="challenge" name="challenge" required maxlength="700" placeholder="Stack, workload and the bottleneck you are seeing."></textarea></div>
-          <div class="field"><label for="outcome">What outcome do you need?</label><input id="outcome" name="outcome" required maxlength="180" placeholder="A concrete target or decision you need to make."></div>
+          <div class="field">
+            <label for="focus">Where do you need help?</label>
+            <select id="focus" name="focus" required>
+              <option value="">Select a focus</option>
+              <option>Multi-agent architecture</option>
+              <option>LLM / Azure cost optimization</option>
+              <option>MCP reliability and testing</option>
+              <option>Azure AI Foundry / AKS</option>
+              <option>Embodied AI / robotics</option>
+              <option>Engineering collaboration</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="project">Project reference (optional)</label>
+            <input id="project" name="project" maxlength="80" placeholder="Choose a project above, or leave blank.">
+          </div>
+          <div class="field">
+            <label for="challenge">Current system and main constraint</label>
+            <textarea id="challenge" name="challenge" required maxlength="700" placeholder="Stack, workload and the bottleneck you are seeing."></textarea>
+          </div>
+          <div class="field">
+            <label for="outcome">What outcome do you need?</label>
+            <input id="outcome" name="outcome" required maxlength="180" placeholder="A concrete target or decision you need to make.">
+          </div>
           <button class="button" type="submit">Prepare my project brief <span aria-hidden="true">↗︎</span></button>
           <p id="brief-help" class="help">Prepare and copy your brief, or open it in your email app. Nothing is submitted or stored by this website. You review and send it yourself.</p>
           <div id="brief-preview" class="brief-preview" hidden>
             <label for="prepared-brief">Your prepared brief</label>
             <textarea id="prepared-brief" readonly aria-describedby="preview-help" rows="9"></textarea>
             <p id="preview-help" class="help">Send to viditya.tyagi@gmail.com. You can also select and copy this text manually.</p>
-            <div class="actions"><button id="copy-brief" class="button secondary" type="button">Copy brief</button><a id="draft-link" class="button secondary">Open email draft <span aria-hidden="true">↗︎</span></a></div>
+            <div class="actions">
+              <button id="copy-brief" class="button secondary" type="button">Copy brief</button>
+              <a id="draft-link" class="button secondary">Open email draft <span aria-hidden="true">↗︎</span></a>
+            </div>
           </div>
           <p id="brief-status" class="status" role="status"></p>
         </form>
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><p>Viditya Tyagi · Software Engineering &amp; Enterprise AI · Bengaluru</p><div class="footer-links"><a href="https://github.com/Viditya">GitHub <span aria-hidden="true">↗︎</span></a><a href="mailto:viditya.tyagi@gmail.com">Email <span aria-hidden="true">↗︎</span></a><a href="#main">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+
+  <footer class="footer wrap">
+    <p>Viditya Tyagi · Software Engineering &amp; Enterprise AI · Bengaluru</p>
+    <div class="footer-links">
+      <a href="learnings.html">Learnings Lab</a>
+      <a href="kalki.html">KALKI notes</a>
+      <a href="https://www.linkedin.com/in/viditya">LinkedIn <span aria-hidden="true">↗︎</span></a>
+      <a href="https://github.com/Viditya">GitHub <span aria-hidden="true">↗︎</span></a>
+      <a href="mailto:viditya.tyagi@gmail.com">Email <span aria-hidden="true">↗︎</span></a>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>

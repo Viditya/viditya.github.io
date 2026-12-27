@@ -51,14 +51,37 @@ def verify_source():
             assert a.get('id') in labels, a
         if tag == 'script' and 'src' in a:
             assert a['src'] == 'script.js', 'Unexpected remote script'
+    learnings_doc = Document((ROOT / 'learnings.html').read_text())
+    learnings_ids = [a['id'] for _, a in learnings_doc.elements if 'id' in a]
+    assert len(learnings_ids) == len(set(learnings_ids)), 'Duplicate IDs in learnings.html'
+    assert sum(tag == 'h1' for tag, _ in learnings_doc.elements) == 1
+    learnings_labels = {a.get('for') for tag, a in learnings_doc.elements if tag == 'label'}
+    for tag, a in learnings_doc.elements:
+        if tag == 'a' and a.get('href', '').startswith('#'):
+            assert a['href'][1:] in learnings_ids, a['href']
+        if tag in ('input', 'select', 'textarea'):
+            assert a.get('id') in learnings_labels, a
+        if tag == 'script' and 'src' in a:
+            assert a['src'] == 'learnings.js', 'Unexpected remote script in learnings.html'
+    learnings_data = json.loads((ROOT / 'data' / 'learnings.json').read_text())
+    assert isinstance(learnings_data.get('entries'), list) and len(learnings_data['entries']) >= 3
+    for entry in learnings_data['entries']:
+        assert entry['source'] in ('engineering', 'task', 'kodekloud', 'youtube')
+        assert entry['status'] in ('published', 'queued')
+        assert entry.get('title') and entry.get('summary')
+
     metadata = json.loads(''.join(doc.metadata))
     assert metadata['@type'] == 'ProfilePage'
     assert metadata['mainEntity']['name'] == 'Viditya Tyagi'
     assert metadata['mainEntity']['worksFor']['name'] == 'M-Files'
-    assert metadata['mainEntity']['sameAs'] == ['https://github.com/Viditya']
+    assert metadata['mainEntity']['sameAs'] == ['https://github.com/Viditya', 'https://www.linkedin.com/in/viditya']
     sitemap = ET.fromstring((ROOT / 'sitemap.xml').read_text())
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-    assert [n.text for n in sitemap.findall('s:url/s:loc', ns)] == ['https://viditya.github.io/', 'https://viditya.github.io/kalki.html']
+    assert [n.text for n in sitemap.findall('s:url/s:loc', ns)] == [
+        'https://viditya.github.io/',
+        'https://viditya.github.io/kalki.html',
+        'https://viditya.github.io/learnings.html',
+    ]
     assert 'Sitemap: https://viditya.github.io/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 
 
@@ -190,6 +213,37 @@ def verify_browser(browser, url):
     assert plain.locator('.mobile-links a').first.is_visible()
     checks.append('no-JavaScript: form hidden, direct email and menu usable')
     nojs.close()
+
+    # Learnings Lab browser checks
+    for width in (320, 390, 768, 1024, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        page.goto(url + 'learnings.html')
+        page.wait_for_selector('#lab-toolbar', state='visible')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Learnings overflow: {width}'
+    page.locator('button[data-filter="kodekloud"]').click()
+    assert page.locator('#lab-list .learning-card').count() == 4
+    page.locator('button[data-filter="all"]').click()
+    page.locator('#lab-search').fill('deadline')
+    assert page.locator('#lab-list .learning-card').count() == 1
+    page.locator('#lab-search').fill('xyznonexistent')
+    assert page.locator('#lab-empty').is_visible()
+    page.locator('#lab-search').fill('')
+    page.locator('#entry-source').select_option('youtube')
+    page.locator('#entry-title').fill('Test YouTube notification takeaway')
+    page.locator('#entry-summary').fill('Summary for verifying local JSON generation.')
+    page.locator('#entry-takeaways').fill('First takeaway\nSecond takeaway')
+    page.locator('#entry-tags').fill('MCP, FinOps')
+    page.locator('#entry-form button[type=submit]').click()
+    assert page.locator('#snippet-wrap').is_visible()
+    snippet = json.loads(page.locator('#snippet-json').input_value())
+    assert snippet['source'] == 'youtube'
+    assert snippet['tags'] == ['MCP', 'FinOps']
+    assert len(snippet['takeaways']) == 2
+    page.locator('#entry-title').fill('Edited title invalidates preview')
+    assert not page.locator('#snippet-wrap').is_visible()
+    assert not errors, errors
+    checks.append('learnings.html: 5 viewports, filter/search, JSON builder, edit invalidation')
+
     context.close()
     return checks
 

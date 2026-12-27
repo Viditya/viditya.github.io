@@ -1,0 +1,203 @@
+{
+  "updated": "2026-12-27",
+  "entries": [
+    {
+      "id": "kalki-deadline-restart",
+      "date": "2026-12-09",
+      "source": "task",
+      "sourceLabel": "Active task",
+      "status": "published",
+      "statusLabel": "Merged PR #83",
+      "title": "Verify restart after losing a committed deadline response",
+      "summary": "Added recovery testing in mcp-chaos-sandbox for the failure window where a deadline decision commits locally but the caller never sees the acknowledgment.",
+      "takeaways": [
+        "Treat lost acknowledgments separately from failed commits.",
+        "Re-read durable state after restart instead of blindly issuing a new execution."
+      ],
+      "tags": ["KALKI", "Reliability", "Recovery"],
+      "url": "https://github.com/Viditya/mcp-chaos-sandbox/commit/c0554bb",
+      "linkLabel": "Inspect commit c0554bb"
+    },
+    {
+      "id": "kalki-status-consistency",
+      "date": "2026-12-09",
+      "source": "task",
+      "sourceLabel": "Active task",
+      "status": "published",
+      "statusLabel": "Merged PR #82",
+      "title": "Reject contradictory synthetic run status before display",
+      "summary": "Hardened evidence consistency checks so contradictory run states are caught before surfacing telemetry in the UI.",
+      "takeaways": [
+        "Validate status invariants at the boundary before rendering operator views."
+      ],
+      "tags": ["KALKI", "Verification", "Observability"],
+      "url": "https://github.com/Viditya/mcp-chaos-sandbox/commit/2d5d7a1",
+      "linkLabel": "Inspect commit 2d5d7a1"
+    },
+    {
+      "id": "kalki-outbox-replay",
+      "date": "2026-12-09",
+      "source": "task",
+      "sourceLabel": "Active task",
+      "status": "published",
+      "statusLabel": "Merged PR #80",
+      "title": "Checkpoint replay after abrupt process exits",
+      "summary": "Tested outbox checkpoint replay behavior and nested trace field allowlisting across abrupt exits in the KALKI sandbox.",
+      "takeaways": [
+        "Exercise hard process exits rather than only graceful exception paths.",
+        "Allowlist trace fields before persisting or exposing diagnostic output."
+      ],
+      "tags": ["Outbox", "SQLite", "Tracing"],
+      "url": "https://github.com/Viditya/mcp-chaos-sandbox/commit/3be09e9",
+      "linkLabel": "Inspect commit 3be09e9"
+    },
+    {
+      "id": "portfolio-agent-service",
+      "date": "2026-12-04",
+      "source": "engineering",
+      "sourceLabel": "Engineering note",
+      "status": "published",
+      "statusLabel": "Published",
+      "title": "Source-backed portfolio assistant with strict URL allowlists",
+      "summary": "Built FastAPI and Cloudflare Worker implementations sharing one evidence contract, approved-source enforcement, and explicit unknown disclosures.",
+      "takeaways": [
+        "Keep provider credentials server-side and enforce request budgets atomically.",
+        "Return only server-approved citation URLs to the browser."
+      ],
+      "tags": ["FastAPI", "Cloudflare Workers", "Grounding"],
+      "url": "https://github.com/Viditya/viditya.github.io/tree/main/agent",
+      "linkLabel": "Browse agent service"
+    },
+    {
+      "id": "kalki-retry-case",
+      "date": "2026-12-02",
+      "source": "engineering",
+      "sourceLabel": "Engineering note",
+      "status": "published",
+      "statusLabel": "Published",
+      "title": "When can an agent retry?",
+      "summary": "Reproducible SQLite idempotency replay comparing completed retries, payload conflicts, and interrupted reservations that stay pending.",
+      "takeaways": [
+        "Reserve the idempotency key with a payload hash before executing work.",
+        "Leave uncertain writes pending until downstream evidence confirms outcome."
+      ],
+      "tags": ["Idempotency", "SQLite", "MCP"],
+      "url": "kalki.html",
+      "linkLabel": "Read the case study"
+    },
+    {
+      "id": "kalki-shared-evidence",
+      "date": "2026-12-02",
+      "source": "engineering",
+      "sourceLabel": "Engineering note",
+      "status": "published",
+      "statusLabel": "Published",
+      "title": "Two interfaces, one evidence contract",
+      "summary": "Decision record aligning FastAPI HTTP endpoints and MCP tool functions on the same LocalKnowledgeIndex SQLite FTS5 store.",
+      "takeaways": [
+        "Verify hash, metadata, namespace isolation, and deletion across both adapters."
+      ],
+      "tags": ["FastAPI", "MCP", "FTS5"],
+      "url": "kalki.html#shared-evidence",
+      "linkLabel": "Read the decision record"
+    },
+    {
+      "id": "kindred-prototype",
+      "date": "2026-11-14",
+      "source": "task",
+      "sourceLabel": "Active task",
+      "status": "published",
+      "statusLabel": "Prototype",
+      "title": "Kindred — intent-based matching prototype",
+      "summary": "IBM Bob BOBaTHON prototype for discovering people to meet through shared interests and intent.",
+      "takeaways": [
+        "Explored rapid prototyping around intent capture and matching UX."
+      ],
+      "tags": ["Prototype", "Hackathon", "HTML"],
+      "url": "https://github.com/Viditya/kindred",
+      "linkLabel": "View repository"
+    },
+    {
+      "id": "kk-k8s-serving",
+      "date": "2026-12-27",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "queued",
+      "statusLabel": "Study queue · P1",
+      "title": "Kubernetes (EKS / GKE) & containerized AI workloads",
+      "summary": "Deepen hands-on mastery of pods, autoscaling, ingress, RBAC, secrets, and resource limits for microservices and containerized agent APIs.",
+      "takeaways": [
+        "Map each Kubernetes primitive to multi-tenant AI agent isolation and scaling."
+      ],
+      "tags": ["KodeKloud", "Kubernetes", "Containers", "MLOps"],
+      "url": "#note-builder",
+      "linkLabel": "Log a completed lab"
+    },
+    {
+      "id": "kk-mlops-aidlc",
+      "date": "2026-12-27",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "queued",
+      "statusLabel": "Study queue · P1",
+      "title": "AIDLC & MLOps: model registries, evaluation & drift",
+      "summary": "Cover end-to-end AI/ML lifecycle patterns: prompt/model versioning, LLM evaluation metrics, experiment tracking, retraining triggers, and drift detection.",
+      "takeaways": [
+        "Connect offline eval suites to CI/CD release gates and runtime monitoring."
+      ],
+      "tags": ["KodeKloud", "AIDLC", "LLM Eval", "MLOps"],
+      "url": "#note-builder",
+      "linkLabel": "Log a completed lab"
+    },
+    {
+      "id": "kk-aws-gcp-cloud",
+      "date": "2026-12-27",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "queued",
+      "statusLabel": "Study queue · P2",
+      "title": "Cross-cloud parity: AWS & GCP AI/data services",
+      "summary": "Translate Azure production experience (Functions, AI Foundry, Search, App Insights) into AWS (SageMaker, Lambda, ECS/EKS, S3, Glue, CloudWatch) and GCP (Vertex AI, Cloud Run, GKE, BigQuery, Pub/Sub).",
+      "takeaways": [
+        "Build one side-by-side reference architecture mapping Azure ↔ AWS ↔ GCP."
+      ],
+      "tags": ["KodeKloud", "AWS", "GCP", "Architecture"],
+      "url": "#note-builder",
+      "linkLabel": "Log a completed lab"
+    },
+    {
+      "id": "kk-terraform-security",
+      "date": "2026-12-27",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "queued",
+      "statusLabel": "Study queue · P2",
+      "title": "Terraform IaC, CI/CD & cloud identity controls",
+      "summary": "Strengthen reusable Terraform modules, GitHub Actions pipelines, IAM least-privilege, encryption, network boundaries, and audit-ready regulated deployments.",
+      "takeaways": [
+        "Document one auditable deployment pattern aligned with regulated/GxP environments."
+      ],
+      "tags": ["KodeKloud", "Terraform", "Security", "CI/CD"],
+      "url": "#note-builder",
+      "linkLabel": "Log a completed lab"
+    },
+    {
+      "id": "yt-antigravity-phone-agents-2026-12-27",
+      "date": "2026-12-27",
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "status": "published",
+      "statusLabel": "Logged note",
+      "title": "Google Antigravity mobile & remote AI agents (Vaibhav Sisinty)",
+      "summary": "Walkthrough of 13 recent features across mobile-driven remote agents, photo-to-theme UI generation, quota visibility, BYO API keys, conversation/branch forking, persistent automations, and model selection (Helium vs. deeper reasoning tiers).",
+      "takeaways": [
+        "Start on lighter/faster models for routine iterations and reserve higher reasoning tiers for complex architecture work (aligns with FinOps routing).",
+        "Use forking to isolate risky experiments before merging back into the main workflow.",
+        "Start a fresh session before context limits degrade agent reliability; verify current plan limits directly against official docs."
+      ],
+      "tags": ["YouTube", "AI Agents", "Remote Workflows", "FinOps"],
+      "url": "https://youtu.be/t8ScbZtHnZ4",
+      "linkLabel": "Watch on YouTube"
+    }
+  ]
+}

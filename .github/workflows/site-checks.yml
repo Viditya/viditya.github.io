@@ -37,6 +37,7 @@ jobs:
       - name: Verify JavaScript syntax and agent contract
         run: |
           node --check script.js
+          node --check learnings.js
           node agent/test_worker.mjs
       - name: Verify agent API boundaries
         run: python -m pytest -q agent/test_server.py
