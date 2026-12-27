@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d0b">
+  <title>Learnings Lab — Viditya Tyagi · Engineering Notes, YouTube &amp; KodeKloud</title>
+  <meta name="description" content="Public log of Viditya Tyagi's active engineering tasks, published notes, daily YouTube research takeaways and KodeKloud AI / MLOps study queue.">
+  <link rel="canonical" href="https://viditya.github.io/learnings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Learnings Lab — Viditya Tyagi">
+  <meta property="og:description" content="Engineering notes, active public tasks, YouTube research and KodeKloud AI / MLOps study log.">
+  <meta property="og:url" content="https://viditya.github.io/learnings.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to learnings log</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">VT</span>Viditya Tyagi</a>
+      <div class="nav-links">
+        <a href="./#projects">Work</a>
+        <a href="./#experience">Experience</a>
+        <a href="learnings.html" aria-current="page">Learnings</a>
+        <a href="./#skills">Expertise</a>
+        <a class="nav-cta" href="./#contact">Start a brief <span aria-hidden="true">↗︎</span></a>
+      </div>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-links">
+          <a href="./#projects">Work</a>
+          <a href="./#experience">Experience</a>
+          <a href="learnings.html" aria-current="page">Learnings</a>
+          <a href="./#skills">Expertise</a>
+          <a href="./#contact">Discuss your architecture</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero wrap" aria-labelledby="lab-title">
+      <p class="eyebrow">Public engineering notebook</p>
+      <h1 id="lab-title">Learnings Lab<span class="accent" aria-hidden="true">.</span></h1>
+      <p class="lede">A transparent, JSON-backed log combining verifiable engineering work, distilled YouTube notification takeaways, and active KodeKloud AI / MLOps &amp; Agent Infrastructure study topics. Published items are strictly separated from queued study plans.</p>
+      <div class="summary-bar" aria-label="Learnings summary">
+        <div class="summary-stat">
+          <strong id="stat-published">8</strong>
+          <span>Published &amp; verified</span>
+        </div>
+        <div class="summary-stat">
+          <strong id="stat-queued">4</strong>
+          <span>Active study queue</span>
+        </div>
+        <div class="summary-stat">
+          <strong id="stat-updated">2026-12-27</strong>
+          <span>Last updated</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="feed-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Source-backed stream</p>
+          <h2 id="feed-title">Filter by track or source.</h2>
+        </div>
+        <p>Backed by <a href="data/learnings.json">data/learnings.json</a>. No tracking, no backend database, zero build step.</p>
+      </div>
+
+      <div class="toolbar" id="lab-toolbar" hidden>
+        <div class="filter-group" role="group" aria-label="Filter learnings by source">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="engineering" aria-pressed="false">Engineering notes</button>
+          <button class="filter-btn" type="button" data-filter="task" aria-pressed="false">Active tasks</button>
+          <button class="filter-btn" type="button" data-filter="kodekloud" aria-pressed="false">KodeKloud</button>
+          <button class="filter-btn" type="button" data-filter="youtube" aria-pressed="false">YouTube</button>
+        </div>
+        <div class="search-wrap">
+          <label for="lab-search" class="sr-only" hidden>Search learnings</label>
+          <input id="lab-search" type="search" placeholder="Search title, tag or takeaway…" aria-label="Search learnings">
+        </div>
+      </div>
+
+      <p id="lab-status" class="help" role="status" aria-live="polite" style="margin-top:0;margin-bottom:18px"></p>
+
+      <ul id="lab-list" class="lab-grid" aria-label="Learnings and tasks">
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-task">Active task</span>
+            <span class="learning-date">2026-12-09</span>
+          </div>
+          <h3>Verify restart after losing a committed deadline response</h3>
+          <p>Added recovery testing in mcp-chaos-sandbox for the failure window where a deadline decision commits locally but the caller never sees the acknowledgment.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="https://github.com/Viditya/mcp-chaos-sandbox/commit/c0554bb">Inspect commit c0554bb →</a>
+            <span class="learning-status">Merged PR #83</span>
+          </div>
+        </li>
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-engineering">Engineering note</span>
+            <span class="learning-date">2026-12-02</span>
+          </div>
+          <h3>When can an agent retry?</h3>
+          <p>Reproducible SQLite idempotency replay comparing completed retries, payload conflicts, and interrupted reservations that stay pending.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="kalki.html">Read the case study →</a>
+            <span class="learning-status">Published</span>
+          </div>
+        </li>
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-kodekloud status-queued">KodeKloud</span>
+            <span class="learning-date">2026-12-27</span>
+          </div>
+          <h3>AI / MLOps &amp; agent infrastructure fundamentals</h3>
+          <p>Active study track exploring serving, observability, evaluation pipelines, and container patterns for production AI agents.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="#note-builder">Log a completed lab →</a>
+            <span class="learning-status">Study queue</span>
+          </div>
+        </li>
+        <li class="learning-card">
+          <div class="learning-meta">
+            <span class="badge source-youtube">YouTube</span>
+            <span class="learning-date">2026-12-27</span>
+          </div>
+          <h3>Google Antigravity mobile &amp; remote AI agents</h3>
+          <p>Walkthrough of 13 features: remote agents from mobile, photo-to-theme UI, quota visibility, BYO API keys, forking risky ideas, and model routing.</p>
+          <div class="learning-footer">
+            <a class="learning-link" href="https://youtu.be/t8ScbZtHnZ4">Watch on YouTube →</a>
+            <span class="learning-status">Logged note</span>
+          </div>
+        </li>
+      </ul>
+      <div id="lab-empty" class="empty-state" hidden>
+        <p>No entries match that filter or search query.</p>
+      </div>
+      <noscript>
+        <p class="help">Interactive filtering and the JSON entry builder require JavaScript. You can view the full raw log in <a href="data/learnings.json">data/learnings.json</a>.</p>
+      </noscript>
+    </section>
+
+    <section id="note-builder" class="section wrap" aria-labelledby="builder-title">
+      <div class="note-builder">
+        <div class="note-builder-copy">
+          <p class="eyebrow">02 / Daily workflow helper</p>
+          <h2 id="builder-title">Turn a notification or lab into a log entry.</h2>
+          <p>Use this local helper to format a YouTube notification takeaway, KodeKloud lab note, or completed engineering task as a clean JSON object ready for <code>data/learnings.json</code>.</p>
+          <ol class="note-steps">
+            <li>Drop in the title, source type, link, and 1–2 crisp engineering takeaways.</li>
+            <li>Click <strong>Generate JSON entry</strong> — nothing is uploaded or saved by the site.</li>
+            <li>Paste the snippet into <code>data/learnings.json</code> (or share it in chat to publish via PR).</li>
+          </ol>
+        </div>
+        <form id="entry-form" hidden>
+          <div class="fields">
+            <div class="field">
+              <label for="entry-source">Source</label>
+              <select id="entry-source" name="source" required>
+                <option value="youtube">YouTube notification</option>
+                <option value="kodekloud">KodeKloud lab / topic</option>
+                <option value="task">Active engineering task</option>
+                <option value="engineering">Engineering note</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-status">Status</label>
+              <select id="entry-status" name="status" required>
+                <option value="published">Published / Completed</option>
+                <option value="queued">Study queue / In progress</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="entry-title">Title</label>
+            <input id="entry-title" name="title" required maxlength="120" placeholder="e.g., Context engineering patterns for multi-agent tool calls">
+          </div>
+          <div class="field">
+            <label for="entry-summary">Short summary</label>
+            <textarea id="entry-summary" name="summary" required maxlength="400" placeholder="What problem or concept did it cover, and why does it matter?"></textarea>
+          </div>
+          <div class="field">
+            <label for="entry-takeaways">Key takeaways (one per line)</label>
+            <textarea id="entry-takeaways" name="takeaways" maxlength="500" placeholder="One concrete takeaway per line."></textarea>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="entry-url">Source URL (optional)</label>
+              <input id="entry-url" name="url" type="url" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">
+            </div>
+            <div class="field">
+              <label for="entry-tags">Tags (comma-separated)</label>
+              <input id="entry-tags" name="tags" maxlength="160" placeholder="MCP, Observability, AKS">
+            </div>
+          </div>
+          <button class="button" type="submit">Generate JSON entry <span aria-hidden="true">→</span></button>
+          <div id="snippet-wrap" class="snippet-output" hidden>
+            <label for="snippet-json">Formatted JSON entry</label>
+            <textarea id="snippet-json" readonly rows="10"></textarea>
+            <div class="actions">
+              <button id="copy-snippet" class="button secondary" type="button">Copy JSON</button>
+            </div>
+          </div>
+          <p id="entry-status-msg" class="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Viditya Tyagi · Software Engineering &amp; Enterprise AI · Bengaluru</p>
+    <div class="footer-links">
+      <a href="./">Home</a>
+      <a href="kalki.html">KALKI notes</a>
+      <a href="https://www.linkedin.com/in/viditya">LinkedIn <span aria-hidden="true">↗︎</span></a>
+      <a href="https://github.com/Viditya">GitHub <span aria-hidden="true">↗︎</span></a>
+      <a href="mailto:viditya.tyagi@gmail.com">Email <span aria-hidden="true">↗︎</span></a>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="learnings.js"></script>
+</body>
+</html>
