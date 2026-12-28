@@ -221,7 +221,7 @@ def verify_browser(browser, url):
         page.wait_for_selector('#lab-toolbar', state='visible')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Learnings overflow: {width}'
     page.locator('button[data-filter="kodekloud"]').click()
-    assert page.locator('#lab-list .learning-card').count() == 4
+    assert page.locator('#lab-list .learning-card').count() == 6
     page.locator('button[data-filter="all"]').click()
     page.locator('#lab-search').fill('deadline')
     assert page.locator('#lab-list .learning-card').count() == 1
