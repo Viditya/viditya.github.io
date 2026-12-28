@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "entries": [
     {
       "id": "kalki-deadline-restart",
@@ -118,6 +118,42 @@
       "linkLabel": "View repository"
     },
     {
+      "id": "kk-fde-6-stages-2026-12-27",
+      "date": "2026-12-27",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "published",
+      "statusLabel": "Logged note",
+      "title": "Forward-Deployed Engineer: 6-stage enterprise AI playbook",
+      "summary": "Six-stage enterprise AI delivery breakdown mapping API integration, idempotency, RAG/MCP, guardrails, evals, private-cloud IaC/CI-CD, Day-2 ops, and FinOps directly to customer bottlenecks.",
+      "takeaways": [
+        "Scope the real bottleneck first (with a measurable target) before writing agent code.",
+        "Pair RAG, MCP tool calling, guardrails, and evals with idempotent integrations, private cloud deployment, and tracing.",
+        "Feed reusable customer fixes back into the core product to avoid custom-integration drift."
+      ],
+      "tags": ["KodeKloud", "FDE", "Enterprise AI", "Architecture"],
+      "url": "https://www.youtube.com/watch?v=hx0c59q_s9I",
+      "linkLabel": "Watch on YouTube"
+    },
+    {
+      "id": "kk-jwt-oauth-2026-12-26",
+      "date": "2026-12-26",
+      "source": "kodekloud",
+      "sourceLabel": "KodeKloud",
+      "status": "published",
+      "statusLabel": "Logged note",
+      "title": "JWT vs OAuth 2.0: authentication & authorization mechanics",
+      "summary": "Clarifies that JWT is a signed token format while OAuth 2.0 is a delegated authorization standard—covering stateless revocation trade-offs and OIDC for login.",
+      "takeaways": [
+        "OAuth 2.0 access tokens can themselves be JWTs or opaque strings; production systems combine JWT + OAuth rather than choosing one.",
+        "Use short-lived access tokens with refresh rotation or a denylist to handle leaked-JWT revocation.",
+        "OAuth 2.0 handles delegated authorization; pair it with OpenID Connect (OIDC) ID tokens for third-party login."
+      ],
+      "tags": ["KodeKloud", "JWT", "OAuth 2.0", "Security"],
+      "url": "https://www.youtube.com/watch?v=YzG15NzalcA",
+      "linkLabel": "Watch on YouTube"
+    },
+    {
       "id": "kk-k8s-serving",
       "date": "2026-12-27",
       "source": "kodekloud",
@@ -180,6 +216,23 @@
       "tags": ["KodeKloud", "Terraform", "Security", "CI/CD"],
       "url": "#note-builder",
       "linkLabel": "Log a completed lab"
+    },
+    {
+      "id": "yt-krishnaik-gcp-fde-2026-12-27",
+      "date": "2026-12-27",
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "status": "published",
+      "statusLabel": "Logged note",
+      "title": "Agentic AI & FDE Engineering Bootcamp on GCP (Krish Naik)",
+      "summary": "Course announcement bookmark reviewed against the public GCP bootcamp syllabus (Vertex AI, Cloud Run, GKE, LangGraph, Pydantic AI, Google ADK, Logfire, RAGAS/DeepEval, and guardrails).",
+      "takeaways": [
+        "Public syllabus note (video audio/description not parsed): covers GCP AI parity, LangGraph/ADK, and CI/CD eval tooling.",
+        "High-ROI focus for senior engineers: GKE/GCP parity via KodeKloud labs plus automated RAGAS/DeepEval regression gates."
+      ],
+      "tags": ["YouTube", "GCP", "FDE", "LangGraph", "Evals"],
+      "url": "https://youtu.be/AYSaQUL34TM",
+      "linkLabel": "Watch on YouTube"
     },
     {
       "id": "yt-antigravity-phone-agents-2026-12-27",
